@@ -8,6 +8,8 @@ import 'package:floating_lyric_api/src/model/choreograph_response_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_song_meta_dto.dart';
 import 'package:floating_lyric_api/src/model/feature_flag.dart';
 import 'package:floating_lyric_api/src/model/force_update_config.dart';
+import 'package:floating_lyric_api/src/model/runtime_config_error_dto.dart';
+import 'package:floating_lyric_api/src/model/runtime_config_response_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_request_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_response_dto.dart';
 import 'package:floating_lyric_api/src/model/version_gate.dart';
@@ -50,6 +52,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return FeatureFlag.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ForceUpdateConfig':
           return ForceUpdateConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RuntimeConfigErrorDTO':
+          return RuntimeConfigErrorDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RuntimeConfigResponseDTO':
+          return RuntimeConfigResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateRequestDTO':
           return TranslateRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateResponseDTO':
