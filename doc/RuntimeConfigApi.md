@@ -2,7 +2,8 @@
 
 ## Load the API package
 ```dart
-import 'package:floating_lyric_api/api.dart';
+import 'package:dio/dio.dart';
+import 'package:floating_lyric_api/floating_lyric_api.dart';
 ```
 
 All URIs are relative to *http://localhost*
@@ -13,20 +14,25 @@ Method | HTTP request | Description
 
 
 # **getRuntimeConfig**
-> RuntimeConfigResponseDTO getRuntimeConfig()
+> RuntimeConfigResponseDTO getRuntimeConfig(ifNoneMatch)
 
 Read the current non-secret application configuration
 
-Returns the revisioned feature/update configuration. This public read does not authorize paid work. Local rehearsal responses are explicitly synthetic. Unavailable configuration is an error, never a fabricated successful default.
+Returns the revisioned feature/update configuration. This public read does not authorize paid work. Local rehearsal responses are explicitly synthetic. Unavailable configuration is an error, never a fabricated successful default. Conditional reads use If-None-Match and an ETag for the entire selected representation. Clients must associate a validator with a previously validated online response; a 304 must not promote an arbitrary disk snapshot into current policy. Neither a 200 nor a 304 authorizes paid admission.
 
 ### Example
 ```dart
-import 'package:floating_lyric_api/api.dart';
+import 'package:dio/dio.dart';
+import 'package:floating_lyric_api/floating_lyric_api.dart';
 
 final api = FloatingLyricApi().getRuntimeConfigApi();
+final String ifNoneMatch = '"snapshot-v1"'; // String | Previously received entity-tag(s), or *, using HTTP conditional GET syntax and weak comparison. Omit when no trusted online response is associated with the validator. Unavailable authority still returns 503.
 
 try {
-    final response = api.getRuntimeConfig();
+    final response = await api.getRuntimeConfig(
+      ifNoneMatch: ifNoneMatch,
+      validateStatus: (status) => status == 200 || status == 304,
+    );
     print(response);
 } on DioException catch (e) {
     print('Exception when calling RuntimeConfigApi->getRuntimeConfig: $e\n');
@@ -34,7 +40,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ifNoneMatch** | **String**| Previously received entity-tag(s), or *, using HTTP conditional GET syntax and weak comparison. Omit when no trusted online response is associated with the validator. Unavailable authority still returns 503.  | [optional]
 
 ### Return type
 

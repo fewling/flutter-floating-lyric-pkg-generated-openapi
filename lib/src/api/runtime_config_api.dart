@@ -17,9 +17,10 @@ class RuntimeConfigApi {
   const RuntimeConfigApi(this._dio);
 
   /// Read the current non-secret application configuration
-  /// Returns the revisioned feature/update configuration. This public read does not authorize paid work. Local rehearsal responses are explicitly synthetic. Unavailable configuration is an error, never a fabricated successful default.
+  /// Returns the revisioned feature/update configuration. This public read does not authorize paid work. Local rehearsal responses are explicitly synthetic. Unavailable configuration is an error, never a fabricated successful default. Conditional reads use If-None-Match and an ETag for the entire selected representation. Clients must associate a validator with a previously validated online response; a 304 must not promote an arbitrary disk snapshot into current policy. Neither a 200 nor a 304 authorizes paid admission.
   ///
   /// Parameters:
+  /// * [ifNoneMatch] - Previously received entity-tag(s), or *, using HTTP conditional GET syntax and weak comparison. Omit when no trusted online response is associated with the validator. Unavailable authority still returns 503.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -30,6 +31,7 @@ class RuntimeConfigApi {
   /// Returns a [Future] containing a [Response] with a [RuntimeConfigResponseDTO] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<RuntimeConfigResponseDTO>> getRuntimeConfig({
+    String? ifNoneMatch,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -40,7 +42,10 @@ class RuntimeConfigApi {
     final _path = r'/v1/config';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{
+        if (ifNoneMatch != null) r'If-None-Match': ifNoneMatch,
+        ...?headers,
+      },
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );

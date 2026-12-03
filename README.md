@@ -45,13 +45,18 @@ dependencies:
 Please follow the [installation procedure](#installation--usage) and then run the following:
 
 ```dart
+import 'package:dio/dio.dart';
 import 'package:floating_lyric_api/floating_lyric_api.dart';
 
 
 final api = FloatingLyricApi().getRuntimeConfigApi();
+final String ifNoneMatch = '"snapshot-v1"'; // String | Previously received entity-tag(s), or *, using HTTP conditional GET syntax and weak comparison. Omit when no trusted online response is associated with the validator. Unavailable authority still returns 503.
 
 try {
-    final response = await api.getRuntimeConfig();
+    final response = await api.getRuntimeConfig(
+      ifNoneMatch: ifNoneMatch,
+      validateStatus: (status) => status == 200 || status == 304,
+    );
     print(response);
 } on DioException catch (e) {
     print("Exception when calling RuntimeConfigApi->getRuntimeConfig: $e\n");
