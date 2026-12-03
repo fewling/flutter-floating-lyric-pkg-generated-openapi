@@ -7,6 +7,8 @@ import 'package:floating_lyric_api/src/auth/api_key_auth.dart';
 import 'package:floating_lyric_api/src/auth/basic_auth.dart';
 import 'package:floating_lyric_api/src/auth/bearer_auth.dart';
 import 'package:floating_lyric_api/src/auth/oauth.dart';
+import 'package:floating_lyric_api/src/api/runtime_config_api.dart';
+import 'package:floating_lyric_api/src/api/supporters_api.dart';
 
 class FloatingLyricApi {
   static const String basePath = r'http://localhost';
@@ -97,5 +99,17 @@ class FloatingLyricApi {
     if (this.dio.interceptors.any((i) => i is ApiKeyAuthInterceptor)) {
       (this.dio.interceptors.firstWhere((element) => element is ApiKeyAuthInterceptor) as ApiKeyAuthInterceptor).apiKeys.remove(name);
     }
+  }
+
+  /// Get RuntimeConfigApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  RuntimeConfigApi getRuntimeConfigApi() {
+    return RuntimeConfigApi(dio);
+  }
+
+  /// Get SupportersApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  SupportersApi getSupportersApi() {
+    return SupportersApi(dio);
   }
 }
