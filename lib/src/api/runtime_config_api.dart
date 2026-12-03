@@ -17,7 +17,7 @@ class RuntimeConfigApi {
   const RuntimeConfigApi(this._dio);
 
   /// Read the current non-secret application configuration
-  /// Returns the revisioned feature/update configuration. This public read does not authorize paid work. Local rehearsal responses are explicitly synthetic. Unavailable configuration is an error, never a fabricated successful default. Conditional reads use If-None-Match and an ETag for the entire selected representation. Clients must associate a validator with a previously validated online response; a 304 must not promote an arbitrary disk snapshot into current policy. Neither a 200 nor a 304 authorizes paid admission.
+  /// Returns the revisioned feature/update configuration. This public read does not authorize paid work. Local rehearsal responses are explicitly synthetic. Unavailable configuration is an error, never a fabricated successful default. Conditional reads use If-None-Match and an ETag for the entire selected representation. Clients must associate a validator with a previously validated online response; a 304 must not promote an arbitrary disk snapshot into current policy. Neither a 200 nor a 304 authorizes paid admission. Successful responses may direct foreground polling through the optional Configuration-Refresh-After header, independently of policy/body freshness. It does not defer launch/resume or pre-paid-action revalidation.
   ///
   /// Parameters:
   /// * [ifNoneMatch] - Previously received entity-tag(s), or *, using HTTP conditional GET syntax and weak comparison. Omit when no trusted online response is associated with the validator. Unavailable authority still returns 503.
