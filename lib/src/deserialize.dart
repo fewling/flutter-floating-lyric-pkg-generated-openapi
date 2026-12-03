@@ -2,14 +2,19 @@ import 'package:floating_lyric_api/src/model/ai_logic_translation_request_dto.da
 import 'package:floating_lyric_api/src/model/ai_logic_translation_response_dto.dart';
 import 'package:floating_lyric_api/src/model/ai_translator.dart';
 import 'package:floating_lyric_api/src/model/ai_translator_provider.dart';
+import 'package:floating_lyric_api/src/model/afdian_supporter_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_lrc_line_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_request_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_response_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_song_meta_dto.dart';
 import 'package:floating_lyric_api/src/model/feature_flag.dart';
 import 'package:floating_lyric_api/src/model/force_update_config.dart';
+import 'package:floating_lyric_api/src/model/kofi_supporter_dto.dart';
 import 'package:floating_lyric_api/src/model/runtime_config_error_dto.dart';
 import 'package:floating_lyric_api/src/model/runtime_config_response_dto.dart';
+import 'package:floating_lyric_api/src/model/supporter_dto.dart';
+import 'package:floating_lyric_api/src/model/supporters_error_dto.dart';
+import 'package:floating_lyric_api/src/model/supporters_response_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_request_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_response_dto.dart';
 import 'package:floating_lyric_api/src/model/version_gate.dart';
@@ -40,6 +45,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AITranslator.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AITranslatorProvider':
           return AITranslatorProvider.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AfdianSupporterDTO':
+          return AfdianSupporterDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ChoreographLrcLineDTO':
           return ChoreographLrcLineDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ChoreographRequestDTO':
@@ -52,10 +59,18 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return FeatureFlag.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ForceUpdateConfig':
           return ForceUpdateConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KofiSupporterDTO':
+          return KofiSupporterDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'RuntimeConfigErrorDTO':
           return RuntimeConfigErrorDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'RuntimeConfigResponseDTO':
           return RuntimeConfigResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SupporterDTO':
+          return SupporterDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SupportersErrorDTO':
+          return SupportersErrorDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SupportersResponseDTO':
+          return SupportersResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateRequestDTO':
           return TranslateRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateResponseDTO':
