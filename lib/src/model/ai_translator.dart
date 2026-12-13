@@ -181,16 +181,12 @@ class AITranslator {
 
 /// General family or category of this translator (e.g., \"gpt\", \"gemini\").
 enum AITranslatorFamilyEnum {
-    /// General family or category of this translator (e.g., \"gpt\", \"gemini\").
 @JsonValue(r'gpt')
 gpt(r'gpt'),
-    /// General family or category of this translator (e.g., \"gpt\", \"gemini\").
 @JsonValue(r'gemini')
 gemini(r'gemini'),
-    /// General family or category of this translator (e.g., \"gpt\", \"gemini\").
 @JsonValue(r'deepseek')
 deepseek(r'deepseek'),
-    /// General family or category of this translator (e.g., \"gpt\", \"gemini\").
 @JsonValue(r'unknown_default_open_api')
 unknownDefaultOpenApi(r'unknown_default_open_api');
 
@@ -205,13 +201,10 @@ String toString() => value;
 
 /// AI provider type (snake_case serialization of the Dart AIProvider enum).
 enum AITranslatorProviderEnum {
-    /// AI provider type (snake_case serialization of the Dart AIProvider enum).
 @JsonValue(r'ai_logic')
 aiLogic(r'ai_logic'),
-    /// AI provider type (snake_case serialization of the Dart AIProvider enum).
 @JsonValue(r'cloud_function')
 cloudFunction(r'cloud_function'),
-    /// AI provider type (snake_case serialization of the Dart AIProvider enum).
 @JsonValue(r'unknown_default_open_api')
 unknownDefaultOpenApi(r'unknown_default_open_api');
 

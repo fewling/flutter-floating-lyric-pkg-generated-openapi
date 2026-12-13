@@ -6,11 +6,22 @@ import 'package:floating_lyric_api/src/model/choreograph_lrc_line_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_request_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_response_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_song_meta_dto.dart';
+import 'package:floating_lyric_api/src/model/entitlement_snapshot_dto.dart';
 import 'package:floating_lyric_api/src/model/feature_flag.dart';
 import 'package:floating_lyric_api/src/model/force_update_config.dart';
+import 'package:floating_lyric_api/src/model/generate_visual_script_request_dto.dart';
+import 'package:floating_lyric_api/src/model/generate_visual_script_response_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_request_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_response_dto.dart';
 import 'package:floating_lyric_api/src/model/version_gate.dart';
+import 'package:floating_lyric_api/src/model/visual_backdrop_dto.dart';
+import 'package:floating_lyric_api/src/model/visual_cue_dto.dart';
+import 'package:floating_lyric_api/src/model/visual_lyric_motion_dto.dart';
+import 'package:floating_lyric_api/src/model/visual_motif_dto.dart';
+import 'package:floating_lyric_api/src/model/visual_script_dto.dart';
+import 'package:floating_lyric_api/src/model/visual_script_error_dto.dart';
+import 'package:floating_lyric_api/src/model/visual_script_lyric_line_dto.dart';
+import 'package:floating_lyric_api/src/model/visual_script_track_metadata_dto.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -46,16 +57,38 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ChoreographResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ChoreographSongMetaDTO':
           return ChoreographSongMetaDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'EntitlementSnapshotDTO':
+          return EntitlementSnapshotDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'FeatureFlag':
           return FeatureFlag.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ForceUpdateConfig':
           return ForceUpdateConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GenerateVisualScriptRequestDTO':
+          return GenerateVisualScriptRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GenerateVisualScriptResponseDTO':
+          return GenerateVisualScriptResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateRequestDTO':
           return TranslateRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateResponseDTO':
           return TranslateResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'VersionGate':
           return VersionGate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VisualBackdropDTO':
+          return VisualBackdropDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VisualCueDTO':
+          return VisualCueDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VisualLyricMotionDTO':
+          return VisualLyricMotionDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VisualMotifDTO':
+          return VisualMotifDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VisualScriptDTO':
+          return VisualScriptDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VisualScriptErrorDTO':
+          return VisualScriptErrorDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VisualScriptLyricLineDTO':
+          return VisualScriptLyricLineDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VisualScriptTrackMetadataDTO':
+          return VisualScriptTrackMetadataDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         default:
           RegExpMatch? match;
 

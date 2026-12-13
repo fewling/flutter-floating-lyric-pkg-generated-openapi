@@ -27,6 +27,16 @@ class FeatureFlag {
 
      this.isLyricChoreographyEnabled,
 
+     this.isVisualScriptEnabled,
+
+     this.visualScriptVersionGate,
+
+     this.allowNewVisualGeneration,
+
+     this.freeVisualTrialLimit,
+
+     this.proVisualMonthlyLimit,
+
     required  this.aiTranslatorProviders,
 
      this.versionGate,
@@ -55,6 +65,72 @@ class FeatureFlag {
 
 
   final bool? isLyricChoreographyEnabled;
+
+
+
+      /// Master kill switch for Visual scripts rendering and generation. Optional so older cached Remote Config payloads still parse.
+  @JsonKey(
+    
+    name: r'isVisualScriptEnabled',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? isVisualScriptEnabled;
+
+
+
+  @JsonKey(
+    
+    name: r'visualScriptVersionGate',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final VersionGate? visualScriptVersionGate;
+
+
+
+      /// Emergency LLM cost circuit breaker for Visual script generation. When false, backend still serves shared cache hits. Optional so older cached Remote Config payloads still parse.
+  @JsonKey(
+    
+    name: r'allowNewVisualGeneration',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? allowNewVisualGeneration;
+
+
+
+      /// Maximum complimentary Visual script trials granted to free-tier accounts (defaults to 3 when absent).
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'freeVisualTrialLimit',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? freeVisualTrialLimit;
+
+
+
+      /// Monthly fair-use Visual script generation cap for Pro subscribers.
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'proVisualMonthlyLimit',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? proVisualMonthlyLimit;
 
 
 
@@ -92,12 +168,22 @@ class FeatureFlag {
         [
             isAiTranslatorEnabled,
             isLyricChoreographyEnabled,
+            isVisualScriptEnabled,
+            visualScriptVersionGate,
+            allowNewVisualGeneration,
+            freeVisualTrialLimit,
+            proVisualMonthlyLimit,
             aiTranslatorProviders,
             versionGate,
         ],
         [
             other.isAiTranslatorEnabled,
             other.isLyricChoreographyEnabled,
+            other.isVisualScriptEnabled,
+            other.visualScriptVersionGate,
+            other.allowNewVisualGeneration,
+            other.freeVisualTrialLimit,
+            other.proVisualMonthlyLimit,
             other.aiTranslatorProviders,
             other.versionGate,
         ]
@@ -109,6 +195,11 @@ class FeatureFlag {
     int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([
         isAiTranslatorEnabled,
         isLyricChoreographyEnabled,
+        isVisualScriptEnabled,
+        visualScriptVersionGate,
+        allowNewVisualGeneration,
+        freeVisualTrialLimit,
+        proVisualMonthlyLimit,
         aiTranslatorProviders,
         versionGate,
     ],);

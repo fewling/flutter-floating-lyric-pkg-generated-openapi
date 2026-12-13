@@ -19,6 +19,35 @@ void main() {
       // TODO
     });
 
+    // Master kill switch for Visual scripts rendering and generation. Optional so older cached Remote Config payloads still parse.
+    // bool isVisualScriptEnabled
+    test('to test the property `isVisualScriptEnabled`', () async {
+      // TODO
+    });
+
+    // VersionGate visualScriptVersionGate
+    test('to test the property `visualScriptVersionGate`', () async {
+      // TODO
+    });
+
+    // Emergency LLM cost circuit breaker for Visual script generation. When false, backend still serves shared cache hits. Optional so older cached Remote Config payloads still parse.
+    // bool allowNewVisualGeneration
+    test('to test the property `allowNewVisualGeneration`', () async {
+      // TODO
+    });
+
+    // Maximum complimentary Visual script trials granted to free-tier accounts (defaults to 3 when absent).
+    // int freeVisualTrialLimit
+    test('to test the property `freeVisualTrialLimit`', () async {
+      // TODO
+    });
+
+    // Monthly fair-use Visual script generation cap for Pro subscribers.
+    // int proVisualMonthlyLimit
+    test('to test the property `proVisualMonthlyLimit`', () async {
+      // TODO
+    });
+
     // List of available AI translator providers.
     // List<AITranslatorProvider> aiTranslatorProviders
     test('to test the property `aiTranslatorProviders`', () async {

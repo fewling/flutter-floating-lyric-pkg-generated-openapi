@@ -11,6 +11,16 @@ abstract class _$FeatureFlagCWProxy {
 
   FeatureFlag isLyricChoreographyEnabled(bool? isLyricChoreographyEnabled);
 
+  FeatureFlag isVisualScriptEnabled(bool? isVisualScriptEnabled);
+
+  FeatureFlag visualScriptVersionGate(VersionGate? visualScriptVersionGate);
+
+  FeatureFlag allowNewVisualGeneration(bool? allowNewVisualGeneration);
+
+  FeatureFlag freeVisualTrialLimit(int? freeVisualTrialLimit);
+
+  FeatureFlag proVisualMonthlyLimit(int? proVisualMonthlyLimit);
+
   FeatureFlag aiTranslatorProviders(
     List<AITranslatorProvider> aiTranslatorProviders,
   );
@@ -26,6 +36,11 @@ abstract class _$FeatureFlagCWProxy {
   FeatureFlag call({
     bool isAiTranslatorEnabled,
     bool? isLyricChoreographyEnabled,
+    bool? isVisualScriptEnabled,
+    VersionGate? visualScriptVersionGate,
+    bool? allowNewVisualGeneration,
+    int? freeVisualTrialLimit,
+    int? proVisualMonthlyLimit,
     List<AITranslatorProvider> aiTranslatorProviders,
     VersionGate? versionGate,
   });
@@ -46,6 +61,26 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
       this(isLyricChoreographyEnabled: isLyricChoreographyEnabled);
 
   @override
+  FeatureFlag isVisualScriptEnabled(bool? isVisualScriptEnabled) =>
+      this(isVisualScriptEnabled: isVisualScriptEnabled);
+
+  @override
+  FeatureFlag visualScriptVersionGate(VersionGate? visualScriptVersionGate) =>
+      this(visualScriptVersionGate: visualScriptVersionGate);
+
+  @override
+  FeatureFlag allowNewVisualGeneration(bool? allowNewVisualGeneration) =>
+      this(allowNewVisualGeneration: allowNewVisualGeneration);
+
+  @override
+  FeatureFlag freeVisualTrialLimit(int? freeVisualTrialLimit) =>
+      this(freeVisualTrialLimit: freeVisualTrialLimit);
+
+  @override
+  FeatureFlag proVisualMonthlyLimit(int? proVisualMonthlyLimit) =>
+      this(proVisualMonthlyLimit: proVisualMonthlyLimit);
+
+  @override
   FeatureFlag aiTranslatorProviders(
     List<AITranslatorProvider> aiTranslatorProviders,
   ) => this(aiTranslatorProviders: aiTranslatorProviders);
@@ -64,6 +99,11 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
   FeatureFlag call({
     Object? isAiTranslatorEnabled = const $CopyWithPlaceholder(),
     Object? isLyricChoreographyEnabled = const $CopyWithPlaceholder(),
+    Object? isVisualScriptEnabled = const $CopyWithPlaceholder(),
+    Object? visualScriptVersionGate = const $CopyWithPlaceholder(),
+    Object? allowNewVisualGeneration = const $CopyWithPlaceholder(),
+    Object? freeVisualTrialLimit = const $CopyWithPlaceholder(),
+    Object? proVisualMonthlyLimit = const $CopyWithPlaceholder(),
     Object? aiTranslatorProviders = const $CopyWithPlaceholder(),
     Object? versionGate = const $CopyWithPlaceholder(),
   }) {
@@ -78,6 +118,30 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
           ? _value.isLyricChoreographyEnabled
           // ignore: cast_nullable_to_non_nullable
           : isLyricChoreographyEnabled as bool?,
+      isVisualScriptEnabled:
+          isVisualScriptEnabled == const $CopyWithPlaceholder()
+          ? _value.isVisualScriptEnabled
+          // ignore: cast_nullable_to_non_nullable
+          : isVisualScriptEnabled as bool?,
+      visualScriptVersionGate:
+          visualScriptVersionGate == const $CopyWithPlaceholder()
+          ? _value.visualScriptVersionGate
+          // ignore: cast_nullable_to_non_nullable
+          : visualScriptVersionGate as VersionGate?,
+      allowNewVisualGeneration:
+          allowNewVisualGeneration == const $CopyWithPlaceholder()
+          ? _value.allowNewVisualGeneration
+          // ignore: cast_nullable_to_non_nullable
+          : allowNewVisualGeneration as bool?,
+      freeVisualTrialLimit: freeVisualTrialLimit == const $CopyWithPlaceholder()
+          ? _value.freeVisualTrialLimit
+          // ignore: cast_nullable_to_non_nullable
+          : freeVisualTrialLimit as int?,
+      proVisualMonthlyLimit:
+          proVisualMonthlyLimit == const $CopyWithPlaceholder()
+          ? _value.proVisualMonthlyLimit
+          // ignore: cast_nullable_to_non_nullable
+          : proVisualMonthlyLimit as int?,
       aiTranslatorProviders:
           aiTranslatorProviders == const $CopyWithPlaceholder()
           ? _value.aiTranslatorProviders
@@ -117,6 +181,26 @@ FeatureFlag _$FeatureFlagFromJson(
       'isLyricChoreographyEnabled',
       (v) => v as bool?,
     ),
+    isVisualScriptEnabled: $checkedConvert(
+      'isVisualScriptEnabled',
+      (v) => v as bool?,
+    ),
+    visualScriptVersionGate: $checkedConvert(
+      'visualScriptVersionGate',
+      (v) => v == null ? null : VersionGate.fromJson(v as Map<String, dynamic>),
+    ),
+    allowNewVisualGeneration: $checkedConvert(
+      'allowNewVisualGeneration',
+      (v) => v as bool?,
+    ),
+    freeVisualTrialLimit: $checkedConvert(
+      'freeVisualTrialLimit',
+      (v) => (v as num?)?.toInt(),
+    ),
+    proVisualMonthlyLimit: $checkedConvert(
+      'proVisualMonthlyLimit',
+      (v) => (v as num?)?.toInt(),
+    ),
     aiTranslatorProviders: $checkedConvert(
       'aiTranslatorProviders',
       (v) => (v as List<dynamic>)
@@ -135,6 +219,11 @@ Map<String, dynamic> _$FeatureFlagToJson(FeatureFlag instance) =>
     <String, dynamic>{
       'isAiTranslatorEnabled': instance.isAiTranslatorEnabled,
       'isLyricChoreographyEnabled': ?instance.isLyricChoreographyEnabled,
+      'isVisualScriptEnabled': ?instance.isVisualScriptEnabled,
+      'visualScriptVersionGate': ?instance.visualScriptVersionGate?.toJson(),
+      'allowNewVisualGeneration': ?instance.allowNewVisualGeneration,
+      'freeVisualTrialLimit': ?instance.freeVisualTrialLimit,
+      'proVisualMonthlyLimit': ?instance.proVisualMonthlyLimit,
       'aiTranslatorProviders': instance.aiTranslatorProviders
           .map((e) => e.toJson())
           .toList(),

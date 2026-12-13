@@ -199,13 +199,10 @@ class ChoreographRequestDTO {
 
 /// Requested choreography intensity preset.
 enum ChoreographRequestDTOIntensityEnum {
-    /// Requested choreography intensity preset.
 @JsonValue(r'subtle')
 subtle(r'subtle'),
-    /// Requested choreography intensity preset.
 @JsonValue(r'full')
 full(r'full'),
-    /// Requested choreography intensity preset.
 @JsonValue(r'unknown_default_open_api')
 unknownDefaultOpenApi(r'unknown_default_open_api');
 

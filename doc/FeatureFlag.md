@@ -10,6 +10,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **isAiTranslatorEnabled** | **bool** | Whether the AI Translator feature is enabled. | [default to true]
 **isLyricChoreographyEnabled** | **bool** | Whether the Lyric Choreography feature is enabled. Kill switch for both generation and rendering. Optional so older cached Remote Config payloads still parse. | [optional] 
+**isVisualScriptEnabled** | **bool** | Master kill switch for Visual scripts rendering and generation. Optional so older cached Remote Config payloads still parse. | [optional] 
+**visualScriptVersionGate** | [**VersionGate**](VersionGate.md) |  | [optional] 
+**allowNewVisualGeneration** | **bool** | Emergency LLM cost circuit breaker for Visual script generation. When false, backend still serves shared cache hits. Optional so older cached Remote Config payloads still parse. | [optional] 
+**freeVisualTrialLimit** | **int** | Maximum complimentary Visual script trials granted to free-tier accounts (defaults to 3 when absent). | [optional] 
+**proVisualMonthlyLimit** | **int** | Monthly fair-use Visual script generation cap for Pro subscribers. | [optional] 
 **aiTranslatorProviders** | [**List&lt;AITranslatorProvider&gt;**](AITranslatorProvider.md) | List of available AI translator providers. | 
 **versionGate** | [**VersionGate**](VersionGate.md) |  | [optional] 
 

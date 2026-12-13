@@ -9,6 +9,7 @@ export 'package:floating_lyric_api/src/auth/bearer_auth.dart';
 export 'package:floating_lyric_api/src/auth/oauth.dart';
 
 
+export 'package:floating_lyric_api/src/api/visual_scripts_api.dart';
 
 export 'package:floating_lyric_api/src/model/ai_logic_translation_request_dto.dart';
 export 'package:floating_lyric_api/src/model/ai_logic_translation_response_dto.dart';
@@ -18,9 +19,20 @@ export 'package:floating_lyric_api/src/model/choreograph_lrc_line_dto.dart';
 export 'package:floating_lyric_api/src/model/choreograph_request_dto.dart';
 export 'package:floating_lyric_api/src/model/choreograph_response_dto.dart';
 export 'package:floating_lyric_api/src/model/choreograph_song_meta_dto.dart';
+export 'package:floating_lyric_api/src/model/entitlement_snapshot_dto.dart';
 export 'package:floating_lyric_api/src/model/feature_flag.dart';
 export 'package:floating_lyric_api/src/model/force_update_config.dart';
+export 'package:floating_lyric_api/src/model/generate_visual_script_request_dto.dart';
+export 'package:floating_lyric_api/src/model/generate_visual_script_response_dto.dart';
 export 'package:floating_lyric_api/src/model/translate_request_dto.dart';
 export 'package:floating_lyric_api/src/model/translate_response_dto.dart';
 export 'package:floating_lyric_api/src/model/version_gate.dart';
+export 'package:floating_lyric_api/src/model/visual_backdrop_dto.dart';
+export 'package:floating_lyric_api/src/model/visual_cue_dto.dart';
+export 'package:floating_lyric_api/src/model/visual_lyric_motion_dto.dart';
+export 'package:floating_lyric_api/src/model/visual_motif_dto.dart';
+export 'package:floating_lyric_api/src/model/visual_script_dto.dart';
+export 'package:floating_lyric_api/src/model/visual_script_error_dto.dart';
+export 'package:floating_lyric_api/src/model/visual_script_lyric_line_dto.dart';
+export 'package:floating_lyric_api/src/model/visual_script_track_metadata_dto.dart';
 
