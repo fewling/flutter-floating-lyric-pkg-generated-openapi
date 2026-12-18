@@ -9,6 +9,7 @@ export 'package:floating_lyric_api/src/auth/bearer_auth.dart';
 export 'package:floating_lyric_api/src/auth/oauth.dart';
 
 
+export 'package:floating_lyric_api/src/api/lyric_study_api.dart';
 export 'package:floating_lyric_api/src/api/visual_scripts_api.dart';
 
 export 'package:floating_lyric_api/src/model/ai_logic_translation_request_dto.dart';
@@ -20,10 +21,21 @@ export 'package:floating_lyric_api/src/model/choreograph_request_dto.dart';
 export 'package:floating_lyric_api/src/model/choreograph_response_dto.dart';
 export 'package:floating_lyric_api/src/model/choreograph_song_meta_dto.dart';
 export 'package:floating_lyric_api/src/model/entitlement_snapshot_dto.dart';
+export 'package:floating_lyric_api/src/model/explain_lyric_line_request_dto.dart';
+export 'package:floating_lyric_api/src/model/explain_lyric_line_response_dto.dart';
 export 'package:floating_lyric_api/src/model/feature_flag.dart';
 export 'package:floating_lyric_api/src/model/force_update_config.dart';
+export 'package:floating_lyric_api/src/model/generate_reading_guide_request_dto.dart';
+export 'package:floating_lyric_api/src/model/generate_reading_guide_response_dto.dart';
 export 'package:floating_lyric_api/src/model/generate_visual_script_request_dto.dart';
 export 'package:floating_lyric_api/src/model/generate_visual_script_response_dto.dart';
+export 'package:floating_lyric_api/src/model/key_expression_dto.dart';
+export 'package:floating_lyric_api/src/model/lyric_line_reading_dto.dart';
+export 'package:floating_lyric_api/src/model/lyric_reading_line_input_dto.dart';
+export 'package:floating_lyric_api/src/model/lyric_study_error_code.dart';
+export 'package:floating_lyric_api/src/model/lyric_study_error_dto.dart';
+export 'package:floating_lyric_api/src/model/reading_style.dart';
+export 'package:floating_lyric_api/src/model/ruby_segment_dto.dart';
 export 'package:floating_lyric_api/src/model/translate_request_dto.dart';
 export 'package:floating_lyric_api/src/model/translate_response_dto.dart';
 export 'package:floating_lyric_api/src/model/version_gate.dart';

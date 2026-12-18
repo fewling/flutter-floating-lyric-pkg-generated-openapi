@@ -7,10 +7,19 @@ import 'package:floating_lyric_api/src/model/choreograph_request_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_response_dto.dart';
 import 'package:floating_lyric_api/src/model/choreograph_song_meta_dto.dart';
 import 'package:floating_lyric_api/src/model/entitlement_snapshot_dto.dart';
+import 'package:floating_lyric_api/src/model/explain_lyric_line_request_dto.dart';
+import 'package:floating_lyric_api/src/model/explain_lyric_line_response_dto.dart';
 import 'package:floating_lyric_api/src/model/feature_flag.dart';
 import 'package:floating_lyric_api/src/model/force_update_config.dart';
+import 'package:floating_lyric_api/src/model/generate_reading_guide_request_dto.dart';
+import 'package:floating_lyric_api/src/model/generate_reading_guide_response_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_visual_script_request_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_visual_script_response_dto.dart';
+import 'package:floating_lyric_api/src/model/key_expression_dto.dart';
+import 'package:floating_lyric_api/src/model/lyric_line_reading_dto.dart';
+import 'package:floating_lyric_api/src/model/lyric_reading_line_input_dto.dart';
+import 'package:floating_lyric_api/src/model/lyric_study_error_dto.dart';
+import 'package:floating_lyric_api/src/model/ruby_segment_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_request_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_response_dto.dart';
 import 'package:floating_lyric_api/src/model/version_gate.dart';
@@ -59,14 +68,38 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ChoreographSongMetaDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'EntitlementSnapshotDTO':
           return EntitlementSnapshotDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ExplainLyricLineRequestDTO':
+          return ExplainLyricLineRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ExplainLyricLineResponseDTO':
+          return ExplainLyricLineResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'FeatureFlag':
           return FeatureFlag.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ForceUpdateConfig':
           return ForceUpdateConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GenerateReadingGuideRequestDTO':
+          return GenerateReadingGuideRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GenerateReadingGuideResponseDTO':
+          return GenerateReadingGuideResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GenerateVisualScriptRequestDTO':
           return GenerateVisualScriptRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GenerateVisualScriptResponseDTO':
           return GenerateVisualScriptResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KeyExpressionDTO':
+          return KeyExpressionDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LyricLineReadingDTO':
+          return LyricLineReadingDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LyricReadingLineInputDTO':
+          return LyricReadingLineInputDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LyricStudyErrorCode':
+          
+          
+        case 'LyricStudyErrorDTO':
+          return LyricStudyErrorDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ReadingStyle':
+          
+          
+        case 'RubySegmentDTO':
+          return RubySegmentDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateRequestDTO':
           return TranslateRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateResponseDTO':

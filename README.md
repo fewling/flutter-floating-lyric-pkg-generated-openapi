@@ -48,14 +48,14 @@ Please follow the [installation procedure](#installation--usage) and then run th
 import 'package:floating_lyric_api/floating_lyric_api.dart';
 
 
-final api = FloatingLyricApi().getVisualScriptsApi();
-final GenerateVisualScriptRequestDTO generateVisualScriptRequestDTO = ; // GenerateVisualScriptRequestDTO | 
+final api = FloatingLyricApi().getLyricStudyApi();
+final ExplainLyricLineRequestDTO explainLyricLineRequestDTO = ; // ExplainLyricLineRequestDTO | 
 
 try {
-    final response = await api.generateVisualScript(generateVisualScriptRequestDTO);
+    final response = await api.explainLyricLine(explainLyricLineRequestDTO);
     print(response);
 } on DioException catch (e) {
-    print("Exception when calling VisualScriptsApi->generateVisualScript: $e\n");
+    print("Exception when calling LyricStudyApi->explainLyricLine: $e\n");
 }
 
 ```
@@ -66,6 +66,8 @@ All URIs are relative to *http://localhost*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+[*LyricStudyApi*](doc/LyricStudyApi.md) | [**explainLyricLine**](doc/LyricStudyApi.md#explainlyricline) | **POST** /v1/lyrics/explain-line | Explain idioms, slang, and cultural context for a single lyric line
+[*LyricStudyApi*](doc/LyricStudyApi.md) | [**generateLyricReadingGuide**](doc/LyricStudyApi.md#generatelyricreadingguide) | **POST** /v1/lyrics/reading-guide | Generate or fetch synchronized phonetic reading guides for foreign-language lyrics
 [*VisualScriptsApi*](doc/VisualScriptsApi.md) | [**generateVisualScript**](doc/VisualScriptsApi.md#generatevisualscript) | **POST** /v1/visual-scripts/generate | Generate or fetch a song-level Visual script
 
 
@@ -80,10 +82,21 @@ Class | Method | HTTP request | Description
  - [ChoreographResponseDTO](doc/ChoreographResponseDTO.md)
  - [ChoreographSongMetaDTO](doc/ChoreographSongMetaDTO.md)
  - [EntitlementSnapshotDTO](doc/EntitlementSnapshotDTO.md)
+ - [ExplainLyricLineRequestDTO](doc/ExplainLyricLineRequestDTO.md)
+ - [ExplainLyricLineResponseDTO](doc/ExplainLyricLineResponseDTO.md)
  - [FeatureFlag](doc/FeatureFlag.md)
  - [ForceUpdateConfig](doc/ForceUpdateConfig.md)
+ - [GenerateReadingGuideRequestDTO](doc/GenerateReadingGuideRequestDTO.md)
+ - [GenerateReadingGuideResponseDTO](doc/GenerateReadingGuideResponseDTO.md)
  - [GenerateVisualScriptRequestDTO](doc/GenerateVisualScriptRequestDTO.md)
  - [GenerateVisualScriptResponseDTO](doc/GenerateVisualScriptResponseDTO.md)
+ - [KeyExpressionDTO](doc/KeyExpressionDTO.md)
+ - [LyricLineReadingDTO](doc/LyricLineReadingDTO.md)
+ - [LyricReadingLineInputDTO](doc/LyricReadingLineInputDTO.md)
+ - [LyricStudyErrorCode](doc/LyricStudyErrorCode.md)
+ - [LyricStudyErrorDTO](doc/LyricStudyErrorDTO.md)
+ - [ReadingStyle](doc/ReadingStyle.md)
+ - [RubySegmentDTO](doc/RubySegmentDTO.md)
  - [TranslateRequestDTO](doc/TranslateRequestDTO.md)
  - [TranslateResponseDTO](doc/TranslateResponseDTO.md)
  - [VersionGate](doc/VersionGate.md)
