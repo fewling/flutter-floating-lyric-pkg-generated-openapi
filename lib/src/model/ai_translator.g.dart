@@ -21,6 +21,10 @@ abstract class _$AITranslatorCWProxy {
 
   AITranslator versionGate(VersionGate? versionGate);
 
+  AITranslator requiredTier(AITranslatorRequiredTierEnum? requiredTier);
+
+  AITranslator qualityBadge(String? qualityBadge);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AITranslator(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -35,6 +39,8 @@ abstract class _$AITranslatorCWProxy {
     String displayName,
     String? description,
     VersionGate? versionGate,
+    AITranslatorRequiredTierEnum? requiredTier,
+    String? qualityBadge,
   });
 }
 
@@ -70,6 +76,14 @@ class _$AITranslatorCWProxyImpl implements _$AITranslatorCWProxy {
       this(versionGate: versionGate);
 
   @override
+  AITranslator requiredTier(AITranslatorRequiredTierEnum? requiredTier) =>
+      this(requiredTier: requiredTier);
+
+  @override
+  AITranslator qualityBadge(String? qualityBadge) =>
+      this(qualityBadge: qualityBadge);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AITranslator(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -84,6 +98,8 @@ class _$AITranslatorCWProxyImpl implements _$AITranslatorCWProxy {
     Object? displayName = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),
     Object? versionGate = const $CopyWithPlaceholder(),
+    Object? requiredTier = const $CopyWithPlaceholder(),
+    Object? qualityBadge = const $CopyWithPlaceholder(),
   }) {
     return AITranslator(
       family: family == const $CopyWithPlaceholder()
@@ -114,6 +130,14 @@ class _$AITranslatorCWProxyImpl implements _$AITranslatorCWProxy {
           ? _value.versionGate
           // ignore: cast_nullable_to_non_nullable
           : versionGate as VersionGate?,
+      requiredTier: requiredTier == const $CopyWithPlaceholder()
+          ? _value.requiredTier
+          // ignore: cast_nullable_to_non_nullable
+          : requiredTier as AITranslatorRequiredTierEnum?,
+      qualityBadge: qualityBadge == const $CopyWithPlaceholder()
+          ? _value.qualityBadge
+          // ignore: cast_nullable_to_non_nullable
+          : qualityBadge as String?,
     );
   }
 }
@@ -167,20 +191,32 @@ AITranslator _$AITranslatorFromJson(Map<String, dynamic> json) =>
               ? null
               : VersionGate.fromJson(v as Map<String, dynamic>),
         ),
+        requiredTier: $checkedConvert(
+          'requiredTier',
+          (v) => $enumDecodeNullable(
+            _$AITranslatorRequiredTierEnumEnumMap,
+            v,
+            unknownValue: AITranslatorRequiredTierEnum.unknownDefaultOpenApi,
+          ),
+        ),
+        qualityBadge: $checkedConvert('qualityBadge', (v) => v as String?),
       );
       return val;
     });
 
-Map<String, dynamic> _$AITranslatorToJson(AITranslator instance) =>
-    <String, dynamic>{
-      'family': _$AITranslatorFamilyEnumEnumMap[instance.family]!,
-      'isEnabled': instance.isEnabled,
-      'provider': _$AITranslatorProviderEnumEnumMap[instance.provider]!,
-      'id': instance.id,
-      'displayName': instance.displayName,
-      'description': ?instance.description,
-      'versionGate': ?instance.versionGate?.toJson(),
-    };
+Map<String, dynamic> _$AITranslatorToJson(
+  AITranslator instance,
+) => <String, dynamic>{
+  'family': _$AITranslatorFamilyEnumEnumMap[instance.family]!,
+  'isEnabled': instance.isEnabled,
+  'provider': _$AITranslatorProviderEnumEnumMap[instance.provider]!,
+  'id': instance.id,
+  'displayName': instance.displayName,
+  'description': ?instance.description,
+  'versionGate': ?instance.versionGate?.toJson(),
+  'requiredTier': ?_$AITranslatorRequiredTierEnumEnumMap[instance.requiredTier],
+  'qualityBadge': ?instance.qualityBadge,
+};
 
 const _$AITranslatorFamilyEnumEnumMap = {
   AITranslatorFamilyEnum.gpt: 'gpt',
@@ -193,4 +229,11 @@ const _$AITranslatorProviderEnumEnumMap = {
   AITranslatorProviderEnum.aiLogic: 'ai_logic',
   AITranslatorProviderEnum.cloudFunction: 'cloud_function',
   AITranslatorProviderEnum.unknownDefaultOpenApi: 'unknown_default_open_api',
+};
+
+const _$AITranslatorRequiredTierEnumEnumMap = {
+  AITranslatorRequiredTierEnum.free: 'free',
+  AITranslatorRequiredTierEnum.pro: 'pro',
+  AITranslatorRequiredTierEnum.unknownDefaultOpenApi:
+      'unknown_default_open_api',
 };

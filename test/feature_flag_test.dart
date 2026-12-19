@@ -48,6 +48,18 @@ void main() {
       // TODO
     });
 
+    // Daily AI translation limit for free-tier accounts (defaults to 5 when absent).
+    // int freeDailyTranslationLimit
+    test('to test the property `freeDailyTranslationLimit`', () async {
+      // TODO
+    });
+
+    // Hourly fair-use AI translation limit for Pro accounts (defaults to 100 when absent).
+    // int proHourlyTranslationLimit
+    test('to test the property `proHourlyTranslationLimit`', () async {
+      // TODO
+    });
+
     // List of available AI translator providers.
     // List<AITranslatorProvider> aiTranslatorProviders
     test('to test the property `aiTranslatorProviders`', () async {

@@ -21,6 +21,10 @@ abstract class _$FeatureFlagCWProxy {
 
   FeatureFlag proVisualMonthlyLimit(int? proVisualMonthlyLimit);
 
+  FeatureFlag freeDailyTranslationLimit(int? freeDailyTranslationLimit);
+
+  FeatureFlag proHourlyTranslationLimit(int? proHourlyTranslationLimit);
+
   FeatureFlag aiTranslatorProviders(
     List<AITranslatorProvider> aiTranslatorProviders,
   );
@@ -41,6 +45,8 @@ abstract class _$FeatureFlagCWProxy {
     bool? allowNewVisualGeneration,
     int? freeVisualTrialLimit,
     int? proVisualMonthlyLimit,
+    int? freeDailyTranslationLimit,
+    int? proHourlyTranslationLimit,
     List<AITranslatorProvider> aiTranslatorProviders,
     VersionGate? versionGate,
   });
@@ -81,6 +87,14 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
       this(proVisualMonthlyLimit: proVisualMonthlyLimit);
 
   @override
+  FeatureFlag freeDailyTranslationLimit(int? freeDailyTranslationLimit) =>
+      this(freeDailyTranslationLimit: freeDailyTranslationLimit);
+
+  @override
+  FeatureFlag proHourlyTranslationLimit(int? proHourlyTranslationLimit) =>
+      this(proHourlyTranslationLimit: proHourlyTranslationLimit);
+
+  @override
   FeatureFlag aiTranslatorProviders(
     List<AITranslatorProvider> aiTranslatorProviders,
   ) => this(aiTranslatorProviders: aiTranslatorProviders);
@@ -104,6 +118,8 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
     Object? allowNewVisualGeneration = const $CopyWithPlaceholder(),
     Object? freeVisualTrialLimit = const $CopyWithPlaceholder(),
     Object? proVisualMonthlyLimit = const $CopyWithPlaceholder(),
+    Object? freeDailyTranslationLimit = const $CopyWithPlaceholder(),
+    Object? proHourlyTranslationLimit = const $CopyWithPlaceholder(),
     Object? aiTranslatorProviders = const $CopyWithPlaceholder(),
     Object? versionGate = const $CopyWithPlaceholder(),
   }) {
@@ -142,6 +158,16 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
           ? _value.proVisualMonthlyLimit
           // ignore: cast_nullable_to_non_nullable
           : proVisualMonthlyLimit as int?,
+      freeDailyTranslationLimit:
+          freeDailyTranslationLimit == const $CopyWithPlaceholder()
+          ? _value.freeDailyTranslationLimit
+          // ignore: cast_nullable_to_non_nullable
+          : freeDailyTranslationLimit as int?,
+      proHourlyTranslationLimit:
+          proHourlyTranslationLimit == const $CopyWithPlaceholder()
+          ? _value.proHourlyTranslationLimit
+          // ignore: cast_nullable_to_non_nullable
+          : proHourlyTranslationLimit as int?,
       aiTranslatorProviders:
           aiTranslatorProviders == const $CopyWithPlaceholder()
           ? _value.aiTranslatorProviders
@@ -201,6 +227,14 @@ FeatureFlag _$FeatureFlagFromJson(
       'proVisualMonthlyLimit',
       (v) => (v as num?)?.toInt(),
     ),
+    freeDailyTranslationLimit: $checkedConvert(
+      'freeDailyTranslationLimit',
+      (v) => (v as num?)?.toInt(),
+    ),
+    proHourlyTranslationLimit: $checkedConvert(
+      'proHourlyTranslationLimit',
+      (v) => (v as num?)?.toInt(),
+    ),
     aiTranslatorProviders: $checkedConvert(
       'aiTranslatorProviders',
       (v) => (v as List<dynamic>)
@@ -224,6 +258,8 @@ Map<String, dynamic> _$FeatureFlagToJson(FeatureFlag instance) =>
       'allowNewVisualGeneration': ?instance.allowNewVisualGeneration,
       'freeVisualTrialLimit': ?instance.freeVisualTrialLimit,
       'proVisualMonthlyLimit': ?instance.proVisualMonthlyLimit,
+      'freeDailyTranslationLimit': ?instance.freeDailyTranslationLimit,
+      'proHourlyTranslationLimit': ?instance.proHourlyTranslationLimit,
       'aiTranslatorProviders': instance.aiTranslatorProviders
           .map((e) => e.toJson())
           .toList(),

@@ -97,6 +97,8 @@ Class | Method | HTTP request | Description
  - [LyricStudyErrorDTO](doc/LyricStudyErrorDTO.md)
  - [ReadingStyle](doc/ReadingStyle.md)
  - [RubySegmentDTO](doc/RubySegmentDTO.md)
+ - [TranslateQuotaDTO](doc/TranslateQuotaDTO.md)
+ - [TranslateQuotaWindow](doc/TranslateQuotaWindow.md)
  - [TranslateRequestDTO](doc/TranslateRequestDTO.md)
  - [TranslateResponseDTO](doc/TranslateResponseDTO.md)
  - [VersionGate](doc/VersionGate.md)

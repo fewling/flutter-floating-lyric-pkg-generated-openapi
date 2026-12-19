@@ -37,6 +37,10 @@ class FeatureFlag {
 
      this.proVisualMonthlyLimit,
 
+     this.freeDailyTranslationLimit,
+
+     this.proHourlyTranslationLimit,
+
     required  this.aiTranslatorProviders,
 
      this.versionGate,
@@ -134,6 +138,34 @@ class FeatureFlag {
 
 
 
+      /// Daily AI translation limit for free-tier accounts (defaults to 5 when absent).
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'freeDailyTranslationLimit',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? freeDailyTranslationLimit;
+
+
+
+      /// Hourly fair-use AI translation limit for Pro accounts (defaults to 100 when absent).
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'proHourlyTranslationLimit',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? proHourlyTranslationLimit;
+
+
+
       /// List of available AI translator providers.
   @JsonKey(
     
@@ -173,6 +205,8 @@ class FeatureFlag {
             allowNewVisualGeneration,
             freeVisualTrialLimit,
             proVisualMonthlyLimit,
+            freeDailyTranslationLimit,
+            proHourlyTranslationLimit,
             aiTranslatorProviders,
             versionGate,
         ],
@@ -184,6 +218,8 @@ class FeatureFlag {
             other.allowNewVisualGeneration,
             other.freeVisualTrialLimit,
             other.proVisualMonthlyLimit,
+            other.freeDailyTranslationLimit,
+            other.proHourlyTranslationLimit,
             other.aiTranslatorProviders,
             other.versionGate,
         ]
@@ -200,6 +236,8 @@ class FeatureFlag {
         allowNewVisualGeneration,
         freeVisualTrialLimit,
         proVisualMonthlyLimit,
+        freeDailyTranslationLimit,
+        proHourlyTranslationLimit,
         aiTranslatorProviders,
         versionGate,
     ],);

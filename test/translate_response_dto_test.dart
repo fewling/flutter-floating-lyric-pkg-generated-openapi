@@ -13,5 +13,28 @@ void main() {
       // TODO
     });
 
+    // Whether this translation was served from the shared public translation cache.
+    // bool cached
+    test('to test the property `cached`', () async {
+      // TODO
+    });
+
+    // Actual AI model identifier used to produce the translation.
+    // String modelUsed
+    test('to test the property `modelUsed`', () async {
+      // TODO
+    });
+
+    // Effective account subscription tier.
+    // String tier
+    test('to test the property `tier`', () async {
+      // TODO
+    });
+
+    // TranslateQuotaDTO quota
+    test('to test the property `quota`', () async {
+      // TODO
+    });
+
   });
 }

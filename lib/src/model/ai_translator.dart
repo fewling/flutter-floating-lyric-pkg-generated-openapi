@@ -35,6 +35,10 @@ class AITranslator {
      this.description = '',
 
      this.versionGate,
+
+     this.requiredTier,
+
+     this.qualityBadge,
   });
 
       /// General family or category of this translator (e.g., \"gpt\", \"gemini\").
@@ -129,6 +133,33 @@ class AITranslator {
 
 
 
+      /// Effective account subscription tier.
+  @JsonKey(
+    
+    name: r'requiredTier',
+    required: false,
+    includeIfNull: false,
+  unknownEnumValue: AITranslatorRequiredTierEnum.unknownDefaultOpenApi,
+  )
+
+
+  final AITranslatorRequiredTierEnum? requiredTier;
+
+
+
+      /// Optional concise quality/tier badge label for UI display.
+  @JsonKey(
+    
+    name: r'qualityBadge',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? qualityBadge;
+
+
+
 
     bool operator ==(Object other) {
       return identical(this, other) ||
@@ -143,6 +174,8 @@ class AITranslator {
             displayName,
             description,
             versionGate,
+            requiredTier,
+            qualityBadge,
         ],
         [
             other.family,
@@ -152,6 +185,8 @@ class AITranslator {
             other.displayName,
             other.description,
             other.versionGate,
+            other.requiredTier,
+            other.qualityBadge,
         ]
       );
     }
@@ -166,6 +201,8 @@ class AITranslator {
         displayName,
         description,
         versionGate,
+        requiredTier,
+        qualityBadge,
     ],);
 
   factory AITranslator.fromJson(Map<String, dynamic> json) => _$AITranslatorFromJson(json);
@@ -209,6 +246,24 @@ cloudFunction(r'cloud_function'),
 unknownDefaultOpenApi(r'unknown_default_open_api');
 
 const AITranslatorProviderEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
+}
+
+
+/// Effective account subscription tier.
+enum AITranslatorRequiredTierEnum {
+@JsonValue(r'free')
+free(r'free'),
+@JsonValue(r'pro')
+pro(r'pro'),
+@JsonValue(r'unknown_default_open_api')
+unknownDefaultOpenApi(r'unknown_default_open_api');
+
+const AITranslatorRequiredTierEnum(this.value);
 
 final String value;
 

@@ -18,5 +18,29 @@ void main() {
       // TODO
     });
 
+    // Optional BCP-47 or app target language code (e.g., \"en\", \"zh\", \"ja\").
+    // String targetLang
+    test('to test the property `targetLang`', () async {
+      // TODO
+    });
+
+    // Whether the server may read/write the shared public translation cache. Clients MUST set this to true ONLY for unmodified public catalog lyrics (e.g., \"lrclib:*\"); private, local, or edited lyrics MUST remain false.
+    // bool cacheable (default value: false)
+    test('to test the property `cacheable`', () async {
+      // TODO
+    });
+
+    // Optional canonical public lyric source identifier used for shared cache keying (e.g., \"lrclib:12345\").
+    // String sourceKey
+    test('to test the property `sourceKey`', () async {
+      // TODO
+    });
+
+    // When true, bypasses reading from the shared translation cache on explicit re-translation.
+    // bool forceRefresh (default value: false)
+    test('to test the property `forceRefresh`', () async {
+      // TODO
+    });
+
   });
 }

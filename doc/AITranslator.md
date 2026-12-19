@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **displayName** | **String** | Human-readable name for this translator. | 
 **description** | **String** | Optional longer description of this translator. | [optional] [default to '']
 **versionGate** | [**VersionGate**](VersionGate.md) |  | [optional] 
+**requiredTier** | **String** | Effective account subscription tier. | [optional] 
+**qualityBadge** | **String** | Optional concise quality/tier badge label for UI display. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

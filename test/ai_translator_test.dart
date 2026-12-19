@@ -48,5 +48,17 @@ void main() {
       // TODO
     });
 
+    // Effective account subscription tier.
+    // String requiredTier
+    test('to test the property `requiredTier`', () async {
+      // TODO
+    });
+
+    // Optional concise quality/tier badge label for UI display.
+    // String qualityBadge
+    test('to test the property `qualityBadge`', () async {
+      // TODO
+    });
+
   });
 }
