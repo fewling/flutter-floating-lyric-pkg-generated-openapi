@@ -7,6 +7,7 @@ import 'package:floating_lyric_api/src/auth/api_key_auth.dart';
 import 'package:floating_lyric_api/src/auth/basic_auth.dart';
 import 'package:floating_lyric_api/src/auth/bearer_auth.dart';
 import 'package:floating_lyric_api/src/auth/oauth.dart';
+import 'package:floating_lyric_api/src/api/karaoke_timing_api.dart';
 import 'package:floating_lyric_api/src/api/lyric_study_api.dart';
 import 'package:floating_lyric_api/src/api/visual_scripts_api.dart';
 
@@ -99,6 +100,12 @@ class FloatingLyricApi {
     if (this.dio.interceptors.any((i) => i is ApiKeyAuthInterceptor)) {
       (this.dio.interceptors.firstWhere((element) => element is ApiKeyAuthInterceptor) as ApiKeyAuthInterceptor).apiKeys.remove(name);
     }
+  }
+
+  /// Get KaraokeTimingApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  KaraokeTimingApi getKaraokeTimingApi() {
+    return KaraokeTimingApi(dio);
   }
 
   /// Get LyricStudyApi instance, base route and serializer can be overridden by a given but be careful,

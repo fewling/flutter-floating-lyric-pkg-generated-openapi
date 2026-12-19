@@ -21,6 +21,14 @@ abstract class _$FeatureFlagCWProxy {
 
   FeatureFlag proVisualMonthlyLimit(int? proVisualMonthlyLimit);
 
+  FeatureFlag isKaraokeModeEnabled(bool? isKaraokeModeEnabled);
+
+  FeatureFlag karaokeModeVersionGate(VersionGate? karaokeModeVersionGate);
+
+  FeatureFlag allowNewKaraokeGeneration(bool? allowNewKaraokeGeneration);
+
+  FeatureFlag proKaraokeMonthlyLimit(int? proKaraokeMonthlyLimit);
+
   FeatureFlag freeDailyTranslationLimit(int? freeDailyTranslationLimit);
 
   FeatureFlag proHourlyTranslationLimit(int? proHourlyTranslationLimit);
@@ -45,6 +53,10 @@ abstract class _$FeatureFlagCWProxy {
     bool? allowNewVisualGeneration,
     int? freeVisualTrialLimit,
     int? proVisualMonthlyLimit,
+    bool? isKaraokeModeEnabled,
+    VersionGate? karaokeModeVersionGate,
+    bool? allowNewKaraokeGeneration,
+    int? proKaraokeMonthlyLimit,
     int? freeDailyTranslationLimit,
     int? proHourlyTranslationLimit,
     List<AITranslatorProvider> aiTranslatorProviders,
@@ -87,6 +99,22 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
       this(proVisualMonthlyLimit: proVisualMonthlyLimit);
 
   @override
+  FeatureFlag isKaraokeModeEnabled(bool? isKaraokeModeEnabled) =>
+      this(isKaraokeModeEnabled: isKaraokeModeEnabled);
+
+  @override
+  FeatureFlag karaokeModeVersionGate(VersionGate? karaokeModeVersionGate) =>
+      this(karaokeModeVersionGate: karaokeModeVersionGate);
+
+  @override
+  FeatureFlag allowNewKaraokeGeneration(bool? allowNewKaraokeGeneration) =>
+      this(allowNewKaraokeGeneration: allowNewKaraokeGeneration);
+
+  @override
+  FeatureFlag proKaraokeMonthlyLimit(int? proKaraokeMonthlyLimit) =>
+      this(proKaraokeMonthlyLimit: proKaraokeMonthlyLimit);
+
+  @override
   FeatureFlag freeDailyTranslationLimit(int? freeDailyTranslationLimit) =>
       this(freeDailyTranslationLimit: freeDailyTranslationLimit);
 
@@ -118,6 +146,10 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
     Object? allowNewVisualGeneration = const $CopyWithPlaceholder(),
     Object? freeVisualTrialLimit = const $CopyWithPlaceholder(),
     Object? proVisualMonthlyLimit = const $CopyWithPlaceholder(),
+    Object? isKaraokeModeEnabled = const $CopyWithPlaceholder(),
+    Object? karaokeModeVersionGate = const $CopyWithPlaceholder(),
+    Object? allowNewKaraokeGeneration = const $CopyWithPlaceholder(),
+    Object? proKaraokeMonthlyLimit = const $CopyWithPlaceholder(),
     Object? freeDailyTranslationLimit = const $CopyWithPlaceholder(),
     Object? proHourlyTranslationLimit = const $CopyWithPlaceholder(),
     Object? aiTranslatorProviders = const $CopyWithPlaceholder(),
@@ -158,6 +190,25 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
           ? _value.proVisualMonthlyLimit
           // ignore: cast_nullable_to_non_nullable
           : proVisualMonthlyLimit as int?,
+      isKaraokeModeEnabled: isKaraokeModeEnabled == const $CopyWithPlaceholder()
+          ? _value.isKaraokeModeEnabled
+          // ignore: cast_nullable_to_non_nullable
+          : isKaraokeModeEnabled as bool?,
+      karaokeModeVersionGate:
+          karaokeModeVersionGate == const $CopyWithPlaceholder()
+          ? _value.karaokeModeVersionGate
+          // ignore: cast_nullable_to_non_nullable
+          : karaokeModeVersionGate as VersionGate?,
+      allowNewKaraokeGeneration:
+          allowNewKaraokeGeneration == const $CopyWithPlaceholder()
+          ? _value.allowNewKaraokeGeneration
+          // ignore: cast_nullable_to_non_nullable
+          : allowNewKaraokeGeneration as bool?,
+      proKaraokeMonthlyLimit:
+          proKaraokeMonthlyLimit == const $CopyWithPlaceholder()
+          ? _value.proKaraokeMonthlyLimit
+          // ignore: cast_nullable_to_non_nullable
+          : proKaraokeMonthlyLimit as int?,
       freeDailyTranslationLimit:
           freeDailyTranslationLimit == const $CopyWithPlaceholder()
           ? _value.freeDailyTranslationLimit
@@ -227,6 +278,22 @@ FeatureFlag _$FeatureFlagFromJson(
       'proVisualMonthlyLimit',
       (v) => (v as num?)?.toInt(),
     ),
+    isKaraokeModeEnabled: $checkedConvert(
+      'isKaraokeModeEnabled',
+      (v) => v as bool?,
+    ),
+    karaokeModeVersionGate: $checkedConvert(
+      'karaokeModeVersionGate',
+      (v) => v == null ? null : VersionGate.fromJson(v as Map<String, dynamic>),
+    ),
+    allowNewKaraokeGeneration: $checkedConvert(
+      'allowNewKaraokeGeneration',
+      (v) => v as bool?,
+    ),
+    proKaraokeMonthlyLimit: $checkedConvert(
+      'proKaraokeMonthlyLimit',
+      (v) => (v as num?)?.toInt(),
+    ),
     freeDailyTranslationLimit: $checkedConvert(
       'freeDailyTranslationLimit',
       (v) => (v as num?)?.toInt(),
@@ -258,6 +325,10 @@ Map<String, dynamic> _$FeatureFlagToJson(FeatureFlag instance) =>
       'allowNewVisualGeneration': ?instance.allowNewVisualGeneration,
       'freeVisualTrialLimit': ?instance.freeVisualTrialLimit,
       'proVisualMonthlyLimit': ?instance.proVisualMonthlyLimit,
+      'isKaraokeModeEnabled': ?instance.isKaraokeModeEnabled,
+      'karaokeModeVersionGate': ?instance.karaokeModeVersionGate?.toJson(),
+      'allowNewKaraokeGeneration': ?instance.allowNewKaraokeGeneration,
+      'proKaraokeMonthlyLimit': ?instance.proKaraokeMonthlyLimit,
       'freeDailyTranslationLimit': ?instance.freeDailyTranslationLimit,
       'proHourlyTranslationLimit': ?instance.proHourlyTranslationLimit,
       'aiTranslatorProviders': instance.aiTranslatorProviders

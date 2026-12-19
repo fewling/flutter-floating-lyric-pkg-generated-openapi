@@ -37,6 +37,14 @@ class FeatureFlag {
 
      this.proVisualMonthlyLimit,
 
+     this.isKaraokeModeEnabled,
+
+     this.karaokeModeVersionGate,
+
+     this.allowNewKaraokeGeneration,
+
+     this.proKaraokeMonthlyLimit,
+
      this.freeDailyTranslationLimit,
 
      this.proHourlyTranslationLimit,
@@ -138,6 +146,58 @@ class FeatureFlag {
 
 
 
+      /// Master kill switch for Pro Karaoke Mode (server-default false). Optional so older cached Remote Config payloads still parse.
+  @JsonKey(
+    
+    name: r'isKaraokeModeEnabled',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? isKaraokeModeEnabled;
+
+
+
+  @JsonKey(
+    
+    name: r'karaokeModeVersionGate',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final VersionGate? karaokeModeVersionGate;
+
+
+
+      /// Emergency LLM cost circuit breaker for Pro Karaoke Mode (server-default true). When false, backend still serves shared cache hits while pausing new LLM spend. Optional so older cached Remote Config payloads still parse.
+  @JsonKey(
+    
+    name: r'allowNewKaraokeGeneration',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? allowNewKaraokeGeneration;
+
+
+
+      /// Monthly newly generated karaoke songs quota for Pro subscribers.
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'proKaraokeMonthlyLimit',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? proKaraokeMonthlyLimit;
+
+
+
       /// Daily AI translation limit for free-tier accounts (defaults to 5 when absent).
           // minimum: 0
   @JsonKey(
@@ -205,6 +265,10 @@ class FeatureFlag {
             allowNewVisualGeneration,
             freeVisualTrialLimit,
             proVisualMonthlyLimit,
+            isKaraokeModeEnabled,
+            karaokeModeVersionGate,
+            allowNewKaraokeGeneration,
+            proKaraokeMonthlyLimit,
             freeDailyTranslationLimit,
             proHourlyTranslationLimit,
             aiTranslatorProviders,
@@ -218,6 +282,10 @@ class FeatureFlag {
             other.allowNewVisualGeneration,
             other.freeVisualTrialLimit,
             other.proVisualMonthlyLimit,
+            other.isKaraokeModeEnabled,
+            other.karaokeModeVersionGate,
+            other.allowNewKaraokeGeneration,
+            other.proKaraokeMonthlyLimit,
             other.freeDailyTranslationLimit,
             other.proHourlyTranslationLimit,
             other.aiTranslatorProviders,
@@ -236,6 +304,10 @@ class FeatureFlag {
         allowNewVisualGeneration,
         freeVisualTrialLimit,
         proVisualMonthlyLimit,
+        isKaraokeModeEnabled,
+        karaokeModeVersionGate,
+        allowNewKaraokeGeneration,
+        proKaraokeMonthlyLimit,
         freeDailyTranslationLimit,
         proHourlyTranslationLimit,
         aiTranslatorProviders,

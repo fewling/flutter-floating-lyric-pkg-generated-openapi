@@ -15,6 +15,10 @@ Name | Type | Description | Notes
 **allowNewVisualGeneration** | **bool** | Emergency LLM cost circuit breaker for Visual script generation. When false, backend still serves shared cache hits. Optional so older cached Remote Config payloads still parse. | [optional] 
 **freeVisualTrialLimit** | **int** | Maximum complimentary Visual script trials granted to free-tier accounts (defaults to 3 when absent). | [optional] 
 **proVisualMonthlyLimit** | **int** | Monthly fair-use Visual script generation cap for Pro subscribers. | [optional] 
+**isKaraokeModeEnabled** | **bool** | Master kill switch for Pro Karaoke Mode (server-default false). Optional so older cached Remote Config payloads still parse. | [optional] 
+**karaokeModeVersionGate** | [**VersionGate**](VersionGate.md) |  | [optional] 
+**allowNewKaraokeGeneration** | **bool** | Emergency LLM cost circuit breaker for Pro Karaoke Mode (server-default true). When false, backend still serves shared cache hits while pausing new LLM spend. Optional so older cached Remote Config payloads still parse. | [optional] 
+**proKaraokeMonthlyLimit** | **int** | Monthly newly generated karaoke songs quota for Pro subscribers. | [optional] 
 **freeDailyTranslationLimit** | **int** | Daily AI translation limit for free-tier accounts (defaults to 5 when absent). | [optional] 
 **proHourlyTranslationLimit** | **int** | Hourly fair-use AI translation limit for Pro accounts (defaults to 100 when absent). | [optional] 
 **aiTranslatorProviders** | [**List&lt;AITranslatorProvider&gt;**](AITranslatorProvider.md) | List of available AI translator providers. | 

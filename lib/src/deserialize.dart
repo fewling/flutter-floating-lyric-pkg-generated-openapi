@@ -11,10 +11,17 @@ import 'package:floating_lyric_api/src/model/explain_lyric_line_request_dto.dart
 import 'package:floating_lyric_api/src/model/explain_lyric_line_response_dto.dart';
 import 'package:floating_lyric_api/src/model/feature_flag.dart';
 import 'package:floating_lyric_api/src/model/force_update_config.dart';
+import 'package:floating_lyric_api/src/model/generate_karaoke_timings_request_dto.dart';
+import 'package:floating_lyric_api/src/model/generate_karaoke_timings_response_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_reading_guide_request_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_reading_guide_response_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_visual_script_request_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_visual_script_response_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_lrc_line_input_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_timed_line_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_timing_error_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_track_metadata_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_word_span_dto.dart';
 import 'package:floating_lyric_api/src/model/key_expression_dto.dart';
 import 'package:floating_lyric_api/src/model/lyric_line_reading_dto.dart';
 import 'package:floating_lyric_api/src/model/lyric_reading_line_input_dto.dart';
@@ -77,6 +84,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return FeatureFlag.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ForceUpdateConfig':
           return ForceUpdateConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GenerateKaraokeTimingsRequestDTO':
+          return GenerateKaraokeTimingsRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GenerateKaraokeTimingsResponseDTO':
+          return GenerateKaraokeTimingsResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GenerateReadingGuideRequestDTO':
           return GenerateReadingGuideRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GenerateReadingGuideResponseDTO':
@@ -85,6 +96,22 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return GenerateVisualScriptRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GenerateVisualScriptResponseDTO':
           return GenerateVisualScriptResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeLrcLineInputDTO':
+          return KaraokeLrcLineInputDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeTimedLineDTO':
+          return KaraokeTimedLineDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeTimingErrorCode':
+          
+          
+        case 'KaraokeTimingErrorDTO':
+          return KaraokeTimingErrorDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeTimingSource':
+          
+          
+        case 'KaraokeTrackMetadataDTO':
+          return KaraokeTrackMetadataDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeWordSpanDTO':
+          return KaraokeWordSpanDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'KeyExpressionDTO':
           return KeyExpressionDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'LyricLineReadingDTO':

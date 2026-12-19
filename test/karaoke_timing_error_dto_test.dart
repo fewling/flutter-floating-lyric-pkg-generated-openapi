@@ -1,0 +1,29 @@
+import 'package:test/test.dart';
+import 'package:floating_lyric_api/floating_lyric_api.dart';
+
+// tests for KaraokeTimingErrorDTO
+void main() {
+  final KaraokeTimingErrorDTO? instance = /* KaraokeTimingErrorDTO(...) */ null;
+  // TODO add properties to the entity
+
+  group(KaraokeTimingErrorDTO, () {
+    // Machine-readable error code returned by the karaoke word-timing generation endpoint.
+    // String code
+    test('to test the property `code`', () async {
+      // TODO
+    });
+
+    // Safe human-readable diagnostic error message.
+    // String message
+    test('to test the property `message`', () async {
+      // TODO
+    });
+
+    // Optional suggested retry delay in seconds when rate-limited or temporarily unavailable.
+    // int retryAfterSeconds
+    test('to test the property `retryAfterSeconds`', () async {
+      // TODO
+    });
+
+  });
+}

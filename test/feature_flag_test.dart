@@ -48,6 +48,29 @@ void main() {
       // TODO
     });
 
+    // Master kill switch for Pro Karaoke Mode (server-default false). Optional so older cached Remote Config payloads still parse.
+    // bool isKaraokeModeEnabled
+    test('to test the property `isKaraokeModeEnabled`', () async {
+      // TODO
+    });
+
+    // VersionGate karaokeModeVersionGate
+    test('to test the property `karaokeModeVersionGate`', () async {
+      // TODO
+    });
+
+    // Emergency LLM cost circuit breaker for Pro Karaoke Mode (server-default true). When false, backend still serves shared cache hits while pausing new LLM spend. Optional so older cached Remote Config payloads still parse.
+    // bool allowNewKaraokeGeneration
+    test('to test the property `allowNewKaraokeGeneration`', () async {
+      // TODO
+    });
+
+    // Monthly newly generated karaoke songs quota for Pro subscribers.
+    // int proKaraokeMonthlyLimit
+    test('to test the property `proKaraokeMonthlyLimit`', () async {
+      // TODO
+    });
+
     // Daily AI translation limit for free-tier accounts (defaults to 5 when absent).
     // int freeDailyTranslationLimit
     test('to test the property `freeDailyTranslationLimit`', () async {
