@@ -32,6 +32,11 @@ export 'package:floating_lyric_api/src/model/generate_reading_guide_request_dto.
 export 'package:floating_lyric_api/src/model/generate_reading_guide_response_dto.dart';
 export 'package:floating_lyric_api/src/model/generate_visual_script_request_dto.dart';
 export 'package:floating_lyric_api/src/model/generate_visual_script_response_dto.dart';
+export 'package:floating_lyric_api/src/model/karaoke_alignment_job_stage.dart';
+export 'package:floating_lyric_api/src/model/karaoke_alignment_job_status.dart';
+export 'package:floating_lyric_api/src/model/karaoke_alignment_job_status_dto.dart';
+export 'package:floating_lyric_api/src/model/karaoke_audio_alignment_job_request_dto.dart';
+export 'package:floating_lyric_api/src/model/karaoke_audio_alignment_lrc_line_input_dto.dart';
 export 'package:floating_lyric_api/src/model/karaoke_lrc_line_input_dto.dart';
 export 'package:floating_lyric_api/src/model/karaoke_timed_line_dto.dart';
 export 'package:floating_lyric_api/src/model/karaoke_timing_error_code.dart';

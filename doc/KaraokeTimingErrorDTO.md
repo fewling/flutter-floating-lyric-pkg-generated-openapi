@@ -8,7 +8,7 @@ import 'package:floating_lyric_api/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**code** | **String** | Machine-readable error code returned by the karaoke word-timing generation endpoint. | 
+**code** | **String** | Machine-readable error code returned by karaoke word-timing and audio forced-alignment endpoints. | 
 **message** | **String** | Safe human-readable diagnostic error message. | 
 **retryAfterSeconds** | **int** | Optional suggested retry delay in seconds when rate-limited or temporarily unavailable. | [optional] 
 

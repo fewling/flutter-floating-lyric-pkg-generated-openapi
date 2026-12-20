@@ -124,6 +124,14 @@ const _$KaraokeTimingErrorDTOCodeEnumEnumMap = {
   KaraokeTimingErrorDTOCodeEnum.quotaExceeded: 'quota_exceeded',
   KaraokeTimingErrorDTOCodeEnum.validationFailed: 'validation_failed',
   KaraokeTimingErrorDTOCodeEnum.generationFailed: 'generation_failed',
+  KaraokeTimingErrorDTOCodeEnum.audioTooLarge: 'audio_too_large',
+  KaraokeTimingErrorDTOCodeEnum.audioTooLong: 'audio_too_long',
+  KaraokeTimingErrorDTOCodeEnum.unsupportedAudioFormat:
+      'unsupported_audio_format',
+  KaraokeTimingErrorDTOCodeEnum.jobNotFound: 'job_not_found',
+  KaraokeTimingErrorDTOCodeEnum.alignmentFailed: 'alignment_failed',
+  KaraokeTimingErrorDTOCodeEnum.tooManyConcurrentJobs:
+      'too_many_concurrent_jobs',
   KaraokeTimingErrorDTOCodeEnum.unknownDefaultOpenApi:
       'unknown_default_open_api',
 };

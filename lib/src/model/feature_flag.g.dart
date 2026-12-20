@@ -29,6 +29,12 @@ abstract class _$FeatureFlagCWProxy {
 
   FeatureFlag proKaraokeMonthlyLimit(int? proKaraokeMonthlyLimit);
 
+  FeatureFlag isKaraokeAudioSyncEnabled(bool? isKaraokeAudioSyncEnabled);
+
+  FeatureFlag proKaraokeAudioMonthlyLimit(int? proKaraokeAudioMonthlyLimit);
+
+  FeatureFlag karaokeAudioSyncBaseUrl(String? karaokeAudioSyncBaseUrl);
+
   FeatureFlag freeDailyTranslationLimit(int? freeDailyTranslationLimit);
 
   FeatureFlag proHourlyTranslationLimit(int? proHourlyTranslationLimit);
@@ -57,6 +63,9 @@ abstract class _$FeatureFlagCWProxy {
     VersionGate? karaokeModeVersionGate,
     bool? allowNewKaraokeGeneration,
     int? proKaraokeMonthlyLimit,
+    bool? isKaraokeAudioSyncEnabled,
+    int? proKaraokeAudioMonthlyLimit,
+    String? karaokeAudioSyncBaseUrl,
     int? freeDailyTranslationLimit,
     int? proHourlyTranslationLimit,
     List<AITranslatorProvider> aiTranslatorProviders,
@@ -115,6 +124,18 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
       this(proKaraokeMonthlyLimit: proKaraokeMonthlyLimit);
 
   @override
+  FeatureFlag isKaraokeAudioSyncEnabled(bool? isKaraokeAudioSyncEnabled) =>
+      this(isKaraokeAudioSyncEnabled: isKaraokeAudioSyncEnabled);
+
+  @override
+  FeatureFlag proKaraokeAudioMonthlyLimit(int? proKaraokeAudioMonthlyLimit) =>
+      this(proKaraokeAudioMonthlyLimit: proKaraokeAudioMonthlyLimit);
+
+  @override
+  FeatureFlag karaokeAudioSyncBaseUrl(String? karaokeAudioSyncBaseUrl) =>
+      this(karaokeAudioSyncBaseUrl: karaokeAudioSyncBaseUrl);
+
+  @override
   FeatureFlag freeDailyTranslationLimit(int? freeDailyTranslationLimit) =>
       this(freeDailyTranslationLimit: freeDailyTranslationLimit);
 
@@ -150,6 +171,9 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
     Object? karaokeModeVersionGate = const $CopyWithPlaceholder(),
     Object? allowNewKaraokeGeneration = const $CopyWithPlaceholder(),
     Object? proKaraokeMonthlyLimit = const $CopyWithPlaceholder(),
+    Object? isKaraokeAudioSyncEnabled = const $CopyWithPlaceholder(),
+    Object? proKaraokeAudioMonthlyLimit = const $CopyWithPlaceholder(),
+    Object? karaokeAudioSyncBaseUrl = const $CopyWithPlaceholder(),
     Object? freeDailyTranslationLimit = const $CopyWithPlaceholder(),
     Object? proHourlyTranslationLimit = const $CopyWithPlaceholder(),
     Object? aiTranslatorProviders = const $CopyWithPlaceholder(),
@@ -209,6 +233,21 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
           ? _value.proKaraokeMonthlyLimit
           // ignore: cast_nullable_to_non_nullable
           : proKaraokeMonthlyLimit as int?,
+      isKaraokeAudioSyncEnabled:
+          isKaraokeAudioSyncEnabled == const $CopyWithPlaceholder()
+          ? _value.isKaraokeAudioSyncEnabled
+          // ignore: cast_nullable_to_non_nullable
+          : isKaraokeAudioSyncEnabled as bool?,
+      proKaraokeAudioMonthlyLimit:
+          proKaraokeAudioMonthlyLimit == const $CopyWithPlaceholder()
+          ? _value.proKaraokeAudioMonthlyLimit
+          // ignore: cast_nullable_to_non_nullable
+          : proKaraokeAudioMonthlyLimit as int?,
+      karaokeAudioSyncBaseUrl:
+          karaokeAudioSyncBaseUrl == const $CopyWithPlaceholder()
+          ? _value.karaokeAudioSyncBaseUrl
+          // ignore: cast_nullable_to_non_nullable
+          : karaokeAudioSyncBaseUrl as String?,
       freeDailyTranslationLimit:
           freeDailyTranslationLimit == const $CopyWithPlaceholder()
           ? _value.freeDailyTranslationLimit
@@ -294,6 +333,18 @@ FeatureFlag _$FeatureFlagFromJson(
       'proKaraokeMonthlyLimit',
       (v) => (v as num?)?.toInt(),
     ),
+    isKaraokeAudioSyncEnabled: $checkedConvert(
+      'isKaraokeAudioSyncEnabled',
+      (v) => v as bool? ?? false,
+    ),
+    proKaraokeAudioMonthlyLimit: $checkedConvert(
+      'proKaraokeAudioMonthlyLimit',
+      (v) => (v as num?)?.toInt() ?? 50,
+    ),
+    karaokeAudioSyncBaseUrl: $checkedConvert(
+      'karaokeAudioSyncBaseUrl',
+      (v) => v as String?,
+    ),
     freeDailyTranslationLimit: $checkedConvert(
       'freeDailyTranslationLimit',
       (v) => (v as num?)?.toInt(),
@@ -329,6 +380,9 @@ Map<String, dynamic> _$FeatureFlagToJson(FeatureFlag instance) =>
       'karaokeModeVersionGate': ?instance.karaokeModeVersionGate?.toJson(),
       'allowNewKaraokeGeneration': ?instance.allowNewKaraokeGeneration,
       'proKaraokeMonthlyLimit': ?instance.proKaraokeMonthlyLimit,
+      'isKaraokeAudioSyncEnabled': ?instance.isKaraokeAudioSyncEnabled,
+      'proKaraokeAudioMonthlyLimit': ?instance.proKaraokeAudioMonthlyLimit,
+      'karaokeAudioSyncBaseUrl': ?instance.karaokeAudioSyncBaseUrl,
       'freeDailyTranslationLimit': ?instance.freeDailyTranslationLimit,
       'proHourlyTranslationLimit': ?instance.proHourlyTranslationLimit,
       'aiTranslatorProviders': instance.aiTranslatorProviders

@@ -71,6 +71,24 @@ void main() {
       // TODO
     });
 
+    // Master kill switch for Pro Karaoke Studio Audio Forced-Alignment (server-default false). Optional so older cached Remote Config payloads still parse.
+    // bool isKaraokeAudioSyncEnabled (default value: false)
+    test('to test the property `isKaraokeAudioSyncEnabled`', () async {
+      // TODO
+    });
+
+    // Monthly audio-aligned karaoke songs quota for Pro subscribers (defaults to 50 when absent).
+    // int proKaraokeAudioMonthlyLimit (default value: 50)
+    test('to test the property `proKaraokeAudioMonthlyLimit`', () async {
+      // TODO
+    });
+
+    // Optional Cloud Run GPU base URL override for Karaoke Studio Audio Forced-Alignment configured via Remote Config.
+    // String karaokeAudioSyncBaseUrl
+    test('to test the property `karaokeAudioSyncBaseUrl`', () async {
+      // TODO
+    });
+
     // Daily AI translation limit for free-tier accounts (defaults to 5 when absent).
     // int freeDailyTranslationLimit
     test('to test the property `freeDailyTranslationLimit`', () async {

@@ -49,13 +49,14 @@ import 'package:floating_lyric_api/floating_lyric_api.dart';
 
 
 final api = FloatingLyricApi().getKaraokeTimingApi();
-final GenerateKaraokeTimingsRequestDTO generateKaraokeTimingsRequestDTO = ; // GenerateKaraokeTimingsRequestDTO | 
+final MultipartFile audio = BINARY_DATA_HERE; // MultipartFile | Compressed user-supplied audio file (`<= 15 MB`, `<= 12 min`; e.g., Opus, AAC/M4A, MP3, FLAC, OGG, WAV).
+final String metadata = metadata_example; // String | JSON-encoded `KaraokeAudioAlignmentJobRequestDTO` describing track metadata, lyric lines, caching flags, and optional language hint.
 
 try {
-    final response = await api.generateKaraokeTimings(generateKaraokeTimingsRequestDTO);
+    final response = await api.createKaraokeAlignmentJob(audio, metadata);
     print(response);
 } on DioException catch (e) {
-    print("Exception when calling KaraokeTimingApi->generateKaraokeTimings: $e\n");
+    print("Exception when calling KaraokeTimingApi->createKaraokeAlignmentJob: $e\n");
 }
 
 ```
@@ -66,7 +67,9 @@ All URIs are relative to *http://localhost*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+[*KaraokeTimingApi*](doc/KaraokeTimingApi.md) | [**createKaraokeAlignmentJob**](doc/KaraokeTimingApi.md#createkaraokealignmentjob) | **POST** /v1/lyrics/karaoke-alignment/jobs | Create an asynchronous karaoke audio forced-alignment job
 [*KaraokeTimingApi*](doc/KaraokeTimingApi.md) | [**generateKaraokeTimings**](doc/KaraokeTimingApi.md#generatekaraoketimings) | **POST** /v1/lyrics/karaoke-timing | Generate or fetch word-level karaoke timings for synced LRC lyrics
+[*KaraokeTimingApi*](doc/KaraokeTimingApi.md) | [**getKaraokeAlignmentJob**](doc/KaraokeTimingApi.md#getkaraokealignmentjob) | **GET** /v1/lyrics/karaoke-alignment/jobs/{jobId} | Poll status and result of a karaoke audio forced-alignment job
 [*LyricStudyApi*](doc/LyricStudyApi.md) | [**explainLyricLine**](doc/LyricStudyApi.md#explainlyricline) | **POST** /v1/lyrics/explain-line | Explain idioms, slang, and cultural context for a single lyric line
 [*LyricStudyApi*](doc/LyricStudyApi.md) | [**generateLyricReadingGuide**](doc/LyricStudyApi.md#generatelyricreadingguide) | **POST** /v1/lyrics/reading-guide | Generate or fetch synchronized phonetic reading guides for foreign-language lyrics
 [*VisualScriptsApi*](doc/VisualScriptsApi.md) | [**generateVisualScript**](doc/VisualScriptsApi.md#generatevisualscript) | **POST** /v1/visual-scripts/generate | Generate or fetch a song-level Visual script
@@ -93,6 +96,11 @@ Class | Method | HTTP request | Description
  - [GenerateReadingGuideResponseDTO](doc/GenerateReadingGuideResponseDTO.md)
  - [GenerateVisualScriptRequestDTO](doc/GenerateVisualScriptRequestDTO.md)
  - [GenerateVisualScriptResponseDTO](doc/GenerateVisualScriptResponseDTO.md)
+ - [KaraokeAlignmentJobStage](doc/KaraokeAlignmentJobStage.md)
+ - [KaraokeAlignmentJobStatus](doc/KaraokeAlignmentJobStatus.md)
+ - [KaraokeAlignmentJobStatusDTO](doc/KaraokeAlignmentJobStatusDTO.md)
+ - [KaraokeAudioAlignmentJobRequestDTO](doc/KaraokeAudioAlignmentJobRequestDTO.md)
+ - [KaraokeAudioAlignmentLrcLineInputDTO](doc/KaraokeAudioAlignmentLrcLineInputDTO.md)
  - [KaraokeLrcLineInputDTO](doc/KaraokeLrcLineInputDTO.md)
  - [KaraokeTimedLineDTO](doc/KaraokeTimedLineDTO.md)
  - [KaraokeTimingErrorCode](doc/KaraokeTimingErrorCode.md)

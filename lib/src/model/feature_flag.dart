@@ -45,6 +45,12 @@ class FeatureFlag {
 
      this.proKaraokeMonthlyLimit,
 
+     this.isKaraokeAudioSyncEnabled = false,
+
+     this.proKaraokeAudioMonthlyLimit = 50,
+
+     this.karaokeAudioSyncBaseUrl,
+
      this.freeDailyTranslationLimit,
 
      this.proHourlyTranslationLimit,
@@ -198,6 +204,46 @@ class FeatureFlag {
 
 
 
+      /// Master kill switch for Pro Karaoke Studio Audio Forced-Alignment (server-default false). Optional so older cached Remote Config payloads still parse.
+  @JsonKey(
+    defaultValue: false,
+    name: r'isKaraokeAudioSyncEnabled',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? isKaraokeAudioSyncEnabled;
+
+
+
+      /// Monthly audio-aligned karaoke songs quota for Pro subscribers (defaults to 50 when absent).
+          // minimum: 0
+  @JsonKey(
+    defaultValue: 50,
+    name: r'proKaraokeAudioMonthlyLimit',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? proKaraokeAudioMonthlyLimit;
+
+
+
+      /// Optional Cloud Run GPU base URL override for Karaoke Studio Audio Forced-Alignment configured via Remote Config.
+  @JsonKey(
+    
+    name: r'karaokeAudioSyncBaseUrl',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? karaokeAudioSyncBaseUrl;
+
+
+
       /// Daily AI translation limit for free-tier accounts (defaults to 5 when absent).
           // minimum: 0
   @JsonKey(
@@ -269,6 +315,9 @@ class FeatureFlag {
             karaokeModeVersionGate,
             allowNewKaraokeGeneration,
             proKaraokeMonthlyLimit,
+            isKaraokeAudioSyncEnabled,
+            proKaraokeAudioMonthlyLimit,
+            karaokeAudioSyncBaseUrl,
             freeDailyTranslationLimit,
             proHourlyTranslationLimit,
             aiTranslatorProviders,
@@ -286,6 +335,9 @@ class FeatureFlag {
             other.karaokeModeVersionGate,
             other.allowNewKaraokeGeneration,
             other.proKaraokeMonthlyLimit,
+            other.isKaraokeAudioSyncEnabled,
+            other.proKaraokeAudioMonthlyLimit,
+            other.karaokeAudioSyncBaseUrl,
             other.freeDailyTranslationLimit,
             other.proHourlyTranslationLimit,
             other.aiTranslatorProviders,
@@ -308,6 +360,9 @@ class FeatureFlag {
         karaokeModeVersionGate,
         allowNewKaraokeGeneration,
         proKaraokeMonthlyLimit,
+        isKaraokeAudioSyncEnabled,
+        proKaraokeAudioMonthlyLimit,
+        karaokeAudioSyncBaseUrl,
         freeDailyTranslationLimit,
         proHourlyTranslationLimit,
         aiTranslatorProviders,

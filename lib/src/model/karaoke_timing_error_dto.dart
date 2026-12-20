@@ -28,7 +28,7 @@ class KaraokeTimingErrorDTO {
      this.retryAfterSeconds,
   });
 
-      /// Machine-readable error code returned by the karaoke word-timing generation endpoint.
+      /// Machine-readable error code returned by karaoke word-timing and audio forced-alignment endpoints.
   @JsonKey(
     
     name: r'code',
@@ -107,7 +107,7 @@ class KaraokeTimingErrorDTO {
 
 }
 
-/// Machine-readable error code returned by the karaoke word-timing generation endpoint.
+/// Machine-readable error code returned by karaoke word-timing and audio forced-alignment endpoints.
 enum KaraokeTimingErrorDTOCodeEnum {
 @JsonValue(r'feature_disabled')
 featureDisabled(r'feature_disabled'),
@@ -127,6 +127,18 @@ quotaExceeded(r'quota_exceeded'),
 validationFailed(r'validation_failed'),
 @JsonValue(r'generation_failed')
 generationFailed(r'generation_failed'),
+@JsonValue(r'audio_too_large')
+audioTooLarge(r'audio_too_large'),
+@JsonValue(r'audio_too_long')
+audioTooLong(r'audio_too_long'),
+@JsonValue(r'unsupported_audio_format')
+unsupportedAudioFormat(r'unsupported_audio_format'),
+@JsonValue(r'job_not_found')
+jobNotFound(r'job_not_found'),
+@JsonValue(r'alignment_failed')
+alignmentFailed(r'alignment_failed'),
+@JsonValue(r'too_many_concurrent_jobs')
+tooManyConcurrentJobs(r'too_many_concurrent_jobs'),
 @JsonValue(r'unknown_default_open_api')
 unknownDefaultOpenApi(r'unknown_default_open_api');
 

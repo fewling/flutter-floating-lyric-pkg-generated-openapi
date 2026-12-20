@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the entity
 
   group(KaraokeTimingErrorDTO, () {
-    // Machine-readable error code returned by the karaoke word-timing generation endpoint.
+    // Machine-readable error code returned by karaoke word-timing and audio forced-alignment endpoints.
     // String code
     test('to test the property `code`', () async {
       // TODO

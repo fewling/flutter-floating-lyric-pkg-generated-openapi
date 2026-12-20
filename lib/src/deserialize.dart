@@ -17,6 +17,9 @@ import 'package:floating_lyric_api/src/model/generate_reading_guide_request_dto.
 import 'package:floating_lyric_api/src/model/generate_reading_guide_response_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_visual_script_request_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_visual_script_response_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_alignment_job_status_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_audio_alignment_job_request_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_audio_alignment_lrc_line_input_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_lrc_line_input_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_timed_line_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_timing_error_dto.dart';
@@ -96,6 +99,18 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return GenerateVisualScriptRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GenerateVisualScriptResponseDTO':
           return GenerateVisualScriptResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeAlignmentJobStage':
+          
+          
+        case 'KaraokeAlignmentJobStatus':
+          
+          
+        case 'KaraokeAlignmentJobStatusDTO':
+          return KaraokeAlignmentJobStatusDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeAudioAlignmentJobRequestDTO':
+          return KaraokeAudioAlignmentJobRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeAudioAlignmentLrcLineInputDTO':
+          return KaraokeAudioAlignmentLrcLineInputDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'KaraokeLrcLineInputDTO':
           return KaraokeLrcLineInputDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'KaraokeTimedLineDTO':
