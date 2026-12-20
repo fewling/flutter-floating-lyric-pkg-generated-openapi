@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**createKaraokeAlignmentJob**](KaraokeTimingApi.md#createkaraokealignmentjob) | **POST** /v1/lyrics/karaoke-alignment/jobs | Create an asynchronous karaoke audio forced-alignment job
 [**generateKaraokeTimings**](KaraokeTimingApi.md#generatekaraoketimings) | **POST** /v1/lyrics/karaoke-timing | Generate or fetch word-level karaoke timings for synced LRC lyrics
 [**getKaraokeAlignmentJob**](KaraokeTimingApi.md#getkaraokealignmentjob) | **GET** /v1/lyrics/karaoke-alignment/jobs/{jobId} | Poll status and result of a karaoke audio forced-alignment job
+[**getKaraokeCredits**](KaraokeTimingApi.md#getkaraokecredits) | **GET** /v1/lyrics/karaoke-credits | Fetch the caller&#39;s consumable karaoke credit wallet and available packs
 
 
 # **createKaraokeAlignmentJob**
@@ -145,6 +146,49 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**KaraokeAlignmentJobStatusDTO**](KaraokeAlignmentJobStatusDTO.md)
+
+### Authorization
+
+[firebaseAppCheck](../README.md#firebaseAppCheck), [firebaseAuth](../README.md#firebaseAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getKaraokeCredits**
+> KaraokeCreditsWalletDTO getKaraokeCredits()
+
+Fetch the caller's consumable karaoke credit wallet and available packs
+
+Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning the caller's server-authoritative pay-per-use consumable karaoke credit wallet snapshot (`karaokeCredits/{uid}`) along with server-configured purchase packs.  - Automatically grants complimentary starter free credits once on the first verified,   non-anonymous user call when configured via Remote Config (`karaokeStarterFreeCredits`). 
+
+### Example
+```dart
+import 'package:floating_lyric_api/api.dart';
+// TODO Configure API key authorization: firebaseAppCheck
+//defaultApiClient.getAuthentication<ApiKeyAuth>('firebaseAppCheck').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('firebaseAppCheck').apiKeyPrefix = 'Bearer';
+
+final api = FloatingLyricApi().getKaraokeTimingApi();
+
+try {
+    final response = api.getKaraokeCredits();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling KaraokeTimingApi->getKaraokeCredits: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**KaraokeCreditsWalletDTO**](KaraokeCreditsWalletDTO.md)
 
 ### Authorization
 

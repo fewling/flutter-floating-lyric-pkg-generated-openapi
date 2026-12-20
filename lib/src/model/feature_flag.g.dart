@@ -35,6 +35,8 @@ abstract class _$FeatureFlagCWProxy {
 
   FeatureFlag karaokeAudioSyncBaseUrl(String? karaokeAudioSyncBaseUrl);
 
+  FeatureFlag karaokeStarterFreeCredits(int? karaokeStarterFreeCredits);
+
   FeatureFlag freeDailyTranslationLimit(int? freeDailyTranslationLimit);
 
   FeatureFlag proHourlyTranslationLimit(int? proHourlyTranslationLimit);
@@ -66,6 +68,7 @@ abstract class _$FeatureFlagCWProxy {
     bool? isKaraokeAudioSyncEnabled,
     int? proKaraokeAudioMonthlyLimit,
     String? karaokeAudioSyncBaseUrl,
+    int? karaokeStarterFreeCredits,
     int? freeDailyTranslationLimit,
     int? proHourlyTranslationLimit,
     List<AITranslatorProvider> aiTranslatorProviders,
@@ -136,6 +139,10 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
       this(karaokeAudioSyncBaseUrl: karaokeAudioSyncBaseUrl);
 
   @override
+  FeatureFlag karaokeStarterFreeCredits(int? karaokeStarterFreeCredits) =>
+      this(karaokeStarterFreeCredits: karaokeStarterFreeCredits);
+
+  @override
   FeatureFlag freeDailyTranslationLimit(int? freeDailyTranslationLimit) =>
       this(freeDailyTranslationLimit: freeDailyTranslationLimit);
 
@@ -174,6 +181,7 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
     Object? isKaraokeAudioSyncEnabled = const $CopyWithPlaceholder(),
     Object? proKaraokeAudioMonthlyLimit = const $CopyWithPlaceholder(),
     Object? karaokeAudioSyncBaseUrl = const $CopyWithPlaceholder(),
+    Object? karaokeStarterFreeCredits = const $CopyWithPlaceholder(),
     Object? freeDailyTranslationLimit = const $CopyWithPlaceholder(),
     Object? proHourlyTranslationLimit = const $CopyWithPlaceholder(),
     Object? aiTranslatorProviders = const $CopyWithPlaceholder(),
@@ -248,6 +256,11 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
           ? _value.karaokeAudioSyncBaseUrl
           // ignore: cast_nullable_to_non_nullable
           : karaokeAudioSyncBaseUrl as String?,
+      karaokeStarterFreeCredits:
+          karaokeStarterFreeCredits == const $CopyWithPlaceholder()
+          ? _value.karaokeStarterFreeCredits
+          // ignore: cast_nullable_to_non_nullable
+          : karaokeStarterFreeCredits as int?,
       freeDailyTranslationLimit:
           freeDailyTranslationLimit == const $CopyWithPlaceholder()
           ? _value.freeDailyTranslationLimit
@@ -345,6 +358,10 @@ FeatureFlag _$FeatureFlagFromJson(
       'karaokeAudioSyncBaseUrl',
       (v) => v as String?,
     ),
+    karaokeStarterFreeCredits: $checkedConvert(
+      'karaokeStarterFreeCredits',
+      (v) => (v as num?)?.toInt() ?? 2,
+    ),
     freeDailyTranslationLimit: $checkedConvert(
       'freeDailyTranslationLimit',
       (v) => (v as num?)?.toInt(),
@@ -383,6 +400,7 @@ Map<String, dynamic> _$FeatureFlagToJson(FeatureFlag instance) =>
       'isKaraokeAudioSyncEnabled': ?instance.isKaraokeAudioSyncEnabled,
       'proKaraokeAudioMonthlyLimit': ?instance.proKaraokeAudioMonthlyLimit,
       'karaokeAudioSyncBaseUrl': ?instance.karaokeAudioSyncBaseUrl,
+      'karaokeStarterFreeCredits': ?instance.karaokeStarterFreeCredits,
       'freeDailyTranslationLimit': ?instance.freeDailyTranslationLimit,
       'proHourlyTranslationLimit': ?instance.proHourlyTranslationLimit,
       'aiTranslatorProviders': instance.aiTranslatorProviders

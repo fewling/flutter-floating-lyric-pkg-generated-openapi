@@ -21,6 +21,8 @@ abstract class _$GenerateKaraokeTimingsResponseDTOCWProxy {
 
   GenerateKaraokeTimingsResponseDTO quotaRemaining(int? quotaRemaining);
 
+  GenerateKaraokeTimingsResponseDTO creditsRemaining(int? creditsRemaining);
+
   GenerateKaraokeTimingsResponseDTO lines(List<KaraokeTimedLineDTO> lines);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `GenerateKaraokeTimingsResponseDTO(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -36,6 +38,7 @@ abstract class _$GenerateKaraokeTimingsResponseDTOCWProxy {
     String? modelUsed,
     DateTime generatedAt,
     int? quotaRemaining,
+    int? creditsRemaining,
     List<KaraokeTimedLineDTO> lines,
   });
 }
@@ -72,6 +75,10 @@ class _$GenerateKaraokeTimingsResponseDTOCWProxyImpl
       this(quotaRemaining: quotaRemaining);
 
   @override
+  GenerateKaraokeTimingsResponseDTO creditsRemaining(int? creditsRemaining) =>
+      this(creditsRemaining: creditsRemaining);
+
+  @override
   GenerateKaraokeTimingsResponseDTO lines(List<KaraokeTimedLineDTO> lines) =>
       this(lines: lines);
 
@@ -89,6 +96,7 @@ class _$GenerateKaraokeTimingsResponseDTOCWProxyImpl
     Object? modelUsed = const $CopyWithPlaceholder(),
     Object? generatedAt = const $CopyWithPlaceholder(),
     Object? quotaRemaining = const $CopyWithPlaceholder(),
+    Object? creditsRemaining = const $CopyWithPlaceholder(),
     Object? lines = const $CopyWithPlaceholder(),
   }) {
     return GenerateKaraokeTimingsResponseDTO(
@@ -116,6 +124,10 @@ class _$GenerateKaraokeTimingsResponseDTOCWProxyImpl
           ? _value.quotaRemaining
           // ignore: cast_nullable_to_non_nullable
           : quotaRemaining as int?,
+      creditsRemaining: creditsRemaining == const $CopyWithPlaceholder()
+          ? _value.creditsRemaining
+          // ignore: cast_nullable_to_non_nullable
+          : creditsRemaining as int?,
       lines: lines == const $CopyWithPlaceholder()
           ? _value.lines
           // ignore: cast_nullable_to_non_nullable
@@ -172,6 +184,10 @@ GenerateKaraokeTimingsResponseDTO _$GenerateKaraokeTimingsResponseDTOFromJson(
       'quotaRemaining',
       (v) => (v as num?)?.toInt(),
     ),
+    creditsRemaining: $checkedConvert(
+      'creditsRemaining',
+      (v) => (v as num?)?.toInt(),
+    ),
     lines: $checkedConvert(
       'lines',
       (v) => (v as List<dynamic>)
@@ -193,6 +209,7 @@ Map<String, dynamic> _$GenerateKaraokeTimingsResponseDTOToJson(
   'modelUsed': ?instance.modelUsed,
   'generatedAt': instance.generatedAt.toIso8601String(),
   'quotaRemaining': ?instance.quotaRemaining,
+  'creditsRemaining': ?instance.creditsRemaining,
   'lines': instance.lines.map((e) => e.toJson()).toList(),
 };
 

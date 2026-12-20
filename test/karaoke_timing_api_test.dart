@@ -34,5 +34,14 @@ void main() {
       // TODO
     });
 
+    // Fetch the caller's consumable karaoke credit wallet and available packs
+    //
+    // Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning the caller's server-authoritative pay-per-use consumable karaoke credit wallet snapshot (`karaokeCredits/{uid}`) along with server-configured purchase packs.  - Automatically grants complimentary starter free credits once on the first verified,   non-anonymous user call when configured via Remote Config (`karaokeStarterFreeCredits`). 
+    //
+    //Future<KaraokeCreditsWalletDTO> getKaraokeCredits() async
+    test('test getKaraokeCredits', () async {
+      // TODO
+    });
+
   });
 }

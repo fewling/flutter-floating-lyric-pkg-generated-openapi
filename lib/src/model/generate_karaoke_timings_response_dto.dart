@@ -34,6 +34,8 @@ class GenerateKaraokeTimingsResponseDTO {
 
      this.quotaRemaining,
 
+     this.creditsRemaining,
+
     required  this.lines,
   });
 
@@ -118,6 +120,20 @@ class GenerateKaraokeTimingsResponseDTO {
 
 
 
+      /// Optional remaining consumable karaoke credit balance after this request.
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'creditsRemaining',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? creditsRemaining;
+
+
+
       /// Word-level karaoke timings aligned 1-to-1 with the input LRC lines.
   @JsonKey(
     
@@ -144,6 +160,7 @@ class GenerateKaraokeTimingsResponseDTO {
             modelUsed,
             generatedAt,
             quotaRemaining,
+            creditsRemaining,
             lines,
         ],
         [
@@ -153,6 +170,7 @@ class GenerateKaraokeTimingsResponseDTO {
             other.modelUsed,
             other.generatedAt,
             other.quotaRemaining,
+            other.creditsRemaining,
             other.lines,
         ]
       );
@@ -167,6 +185,7 @@ class GenerateKaraokeTimingsResponseDTO {
         modelUsed,
         generatedAt,
         quotaRemaining,
+        creditsRemaining,
         lines,
     ],);
 

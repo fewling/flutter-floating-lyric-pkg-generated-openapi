@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **modelUsed** | **String** | Optional AI model identifier used to generate the karaoke timings. | [optional] 
 **generatedAt** | [**DateTime**](DateTime.md) | UTC RFC 3339 timestamp when these karaoke timings were generated. | 
 **quotaRemaining** | **int** | Optional remaining monthly Pro karaoke generation quota after this request. | [optional] 
+**creditsRemaining** | **int** | Optional remaining consumable karaoke credit balance after this request. | [optional] 
 **lines** | [**List&lt;KaraokeTimedLineDTO&gt;**](KaraokeTimedLineDTO.md) | Word-level karaoke timings aligned 1-to-1 with the input LRC lines. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

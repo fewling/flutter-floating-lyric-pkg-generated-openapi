@@ -132,6 +132,7 @@ const _$KaraokeTimingErrorDTOCodeEnumEnumMap = {
   KaraokeTimingErrorDTOCodeEnum.alignmentFailed: 'alignment_failed',
   KaraokeTimingErrorDTOCodeEnum.tooManyConcurrentJobs:
       'too_many_concurrent_jobs',
+  KaraokeTimingErrorDTOCodeEnum.insufficientCredits: 'insufficient_credits',
   KaraokeTimingErrorDTOCodeEnum.unknownDefaultOpenApi:
       'unknown_default_open_api',
 };

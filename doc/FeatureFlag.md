@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **isKaraokeAudioSyncEnabled** | **bool** | Master kill switch for Pro Karaoke Studio Audio Forced-Alignment (server-default false). Optional so older cached Remote Config payloads still parse. | [optional] [default to false]
 **proKaraokeAudioMonthlyLimit** | **int** | Monthly audio-aligned karaoke songs quota for Pro subscribers (defaults to 50 when absent). | [optional] [default to 50]
 **karaokeAudioSyncBaseUrl** | **String** | Optional Cloud Run GPU base URL override for Karaoke Studio Audio Forced-Alignment configured via Remote Config. | [optional] 
+**karaokeStarterFreeCredits** | **int** | Complimentary starter consumable karaoke credits auto-granted once on first verified non-anonymous user wallet access (defaults to 2 when absent). | [optional] [default to 2]
 **freeDailyTranslationLimit** | **int** | Daily AI translation limit for free-tier accounts (defaults to 5 when absent). | [optional] 
 **proHourlyTranslationLimit** | **int** | Hourly fair-use AI translation limit for Pro accounts (defaults to 100 when absent). | [optional] 
 **aiTranslatorProviders** | [**List&lt;AITranslatorProvider&gt;**](AITranslatorProvider.md) | List of available AI translator providers. | 

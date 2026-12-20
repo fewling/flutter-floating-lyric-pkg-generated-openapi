@@ -12,6 +12,7 @@ import 'package:dio/dio.dart';
 import 'package:floating_lyric_api/src/model/generate_karaoke_timings_request_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_karaoke_timings_response_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_alignment_job_status_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_credits_wallet_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_timing_error_dto.dart';
 
 class KaraokeTimingApi {
@@ -301,6 +302,87 @@ _responseData = rawData == null ? null : deserialize<KaraokeAlignmentJobStatusDT
     }
 
     return Response<KaraokeAlignmentJobStatusDTO>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Fetch the caller&#39;s consumable karaoke credit wallet and available packs
+  /// Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning the caller&#39;s server-authoritative pay-per-use consumable karaoke credit wallet snapshot (&#x60;karaokeCredits/{uid}&#x60;) along with server-configured purchase packs.  - Automatically grants complimentary starter free credits once on the first verified,   non-anonymous user call when configured via Remote Config (&#x60;karaokeStarterFreeCredits&#x60;). 
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KaraokeCreditsWalletDTO] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KaraokeCreditsWalletDTO>> getKaraokeCredits({ 
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/lyrics/karaoke-credits';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'firebaseAppCheck',
+            'keyName': 'X-Firebase-AppCheck',
+            'where': 'header',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'firebaseAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KaraokeCreditsWalletDTO? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<KaraokeCreditsWalletDTO, KaraokeCreditsWalletDTO>(rawData, 'KaraokeCreditsWalletDTO', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KaraokeCreditsWalletDTO>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

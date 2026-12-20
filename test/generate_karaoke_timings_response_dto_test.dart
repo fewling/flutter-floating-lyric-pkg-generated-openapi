@@ -43,6 +43,12 @@ void main() {
       // TODO
     });
 
+    // Optional remaining consumable karaoke credit balance after this request.
+    // int creditsRemaining
+    test('to test the property `creditsRemaining`', () async {
+      // TODO
+    });
+
     // Word-level karaoke timings aligned 1-to-1 with the input LRC lines.
     // List<KaraokeTimedLineDTO> lines
     test('to test the property `lines`', () async {

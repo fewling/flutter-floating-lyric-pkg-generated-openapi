@@ -89,6 +89,12 @@ void main() {
       // TODO
     });
 
+    // Complimentary starter consumable karaoke credits auto-granted once on first verified non-anonymous user wallet access (defaults to 2 when absent).
+    // int karaokeStarterFreeCredits (default value: 2)
+    test('to test the property `karaokeStarterFreeCredits`', () async {
+      // TODO
+    });
+
     // Daily AI translation limit for free-tier accounts (defaults to 5 when absent).
     // int freeDailyTranslationLimit
     test('to test the property `freeDailyTranslationLimit`', () async {

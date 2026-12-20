@@ -20,6 +20,8 @@ import 'package:floating_lyric_api/src/model/generate_visual_script_response_dto
 import 'package:floating_lyric_api/src/model/karaoke_alignment_job_status_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_audio_alignment_job_request_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_audio_alignment_lrc_line_input_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_credit_pack_dto.dart';
+import 'package:floating_lyric_api/src/model/karaoke_credits_wallet_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_lrc_line_input_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_timed_line_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_timing_error_dto.dart';
@@ -111,6 +113,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return KaraokeAudioAlignmentJobRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'KaraokeAudioAlignmentLrcLineInputDTO':
           return KaraokeAudioAlignmentLrcLineInputDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeCreditPackDTO':
+          return KaraokeCreditPackDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'KaraokeCreditsWalletDTO':
+          return KaraokeCreditsWalletDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'KaraokeLrcLineInputDTO':
           return KaraokeLrcLineInputDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'KaraokeTimedLineDTO':

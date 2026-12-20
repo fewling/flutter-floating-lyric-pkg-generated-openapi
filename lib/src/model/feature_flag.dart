@@ -51,6 +51,8 @@ class FeatureFlag {
 
      this.karaokeAudioSyncBaseUrl,
 
+     this.karaokeStarterFreeCredits = 2,
+
      this.freeDailyTranslationLimit,
 
      this.proHourlyTranslationLimit,
@@ -244,6 +246,20 @@ class FeatureFlag {
 
 
 
+      /// Complimentary starter consumable karaoke credits auto-granted once on first verified non-anonymous user wallet access (defaults to 2 when absent).
+          // minimum: 0
+  @JsonKey(
+    defaultValue: 2,
+    name: r'karaokeStarterFreeCredits',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? karaokeStarterFreeCredits;
+
+
+
       /// Daily AI translation limit for free-tier accounts (defaults to 5 when absent).
           // minimum: 0
   @JsonKey(
@@ -318,6 +334,7 @@ class FeatureFlag {
             isKaraokeAudioSyncEnabled,
             proKaraokeAudioMonthlyLimit,
             karaokeAudioSyncBaseUrl,
+            karaokeStarterFreeCredits,
             freeDailyTranslationLimit,
             proHourlyTranslationLimit,
             aiTranslatorProviders,
@@ -338,6 +355,7 @@ class FeatureFlag {
             other.isKaraokeAudioSyncEnabled,
             other.proKaraokeAudioMonthlyLimit,
             other.karaokeAudioSyncBaseUrl,
+            other.karaokeStarterFreeCredits,
             other.freeDailyTranslationLimit,
             other.proHourlyTranslationLimit,
             other.aiTranslatorProviders,
@@ -363,6 +381,7 @@ class FeatureFlag {
         isKaraokeAudioSyncEnabled,
         proKaraokeAudioMonthlyLimit,
         karaokeAudioSyncBaseUrl,
+        karaokeStarterFreeCredits,
         freeDailyTranslationLimit,
         proHourlyTranslationLimit,
         aiTranslatorProviders,

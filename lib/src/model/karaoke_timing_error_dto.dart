@@ -139,6 +139,8 @@ jobNotFound(r'job_not_found'),
 alignmentFailed(r'alignment_failed'),
 @JsonValue(r'too_many_concurrent_jobs')
 tooManyConcurrentJobs(r'too_many_concurrent_jobs'),
+@JsonValue(r'insufficient_credits')
+insufficientCredits(r'insufficient_credits'),
 @JsonValue(r'unknown_default_open_api')
 unknownDefaultOpenApi(r'unknown_default_open_api');
 
