@@ -76,7 +76,7 @@ class KaraokeAudioAlignmentJobRequestDTO {
 
 
 
-      /// Requested karaoke word-timing payload schema version.
+      /// Requested karaoke word-timing payload schema version (currently `1`).
           // minimum: 1
   @JsonKey(
     defaultValue: 1,
@@ -116,7 +116,7 @@ class KaraokeAudioAlignmentJobRequestDTO {
 
 
 
-      /// Optional ISO/BCP-47 shorthand language hint for script-aware vocal romanization (e.g., \"en\", \"zh\", \"yue\", \"ja\", \"ko\").
+      /// Optional ISO/BCP-47 language hint for script-aware vocal romanization (e.g., \"en\", \"zh\", \"zh-Hant-HK\", \"yue\", \"ja\", \"ko\").
   @JsonKey(
     
     name: r'languageHint',

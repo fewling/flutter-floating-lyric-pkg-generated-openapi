@@ -25,7 +25,7 @@ void main() {
       // TODO
     });
 
-    // Optional AI model identifier used to generate the karaoke timings.
+    // Optional AI or alignment model identifier used to generate the karaoke timings.
     // String modelUsed
     test('to test the property `modelUsed`', () async {
       // TODO
@@ -37,13 +37,13 @@ void main() {
       // TODO
     });
 
-    // Optional remaining monthly Pro karaoke generation quota after this request.
+    // Optional remaining monthly Pro karaoke generation quota after this request (populated by Phase 1 AI prosodic timing).
     // int quotaRemaining
     test('to test the property `quotaRemaining`', () async {
       // TODO
     });
 
-    // Optional remaining consumable karaoke credit balance after this request.
+    // Optional remaining consumable karaoke credit balance after this request (populated by Studio audio forced-alignment).
     // int creditsRemaining
     test('to test the property `creditsRemaining`', () async {
       // TODO

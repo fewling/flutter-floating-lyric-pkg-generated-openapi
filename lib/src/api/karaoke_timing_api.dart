@@ -22,10 +22,10 @@ class KaraokeTimingApi {
   const KaraokeTimingApi(this._dio);
 
   /// Create an asynchronous karaoke audio forced-alignment job
-  /// Firebase Auth (email-verified, non-anonymous) and App Check protected Pro endpoint that aligns supplied lyric lines (timed LRC or untimed plain lyrics) against a user-supplied local audio file using vocal separation and CTC forced alignment.  - Accepts &#x60;multipart/form-data&#x60; with compressed user audio (&#x60;&lt;&#x3D; 15 MB&#x60;, &#x60;&lt;&#x3D; 12 min&#x60;)   and a JSON-encoded &#x60;KaraokeAudioAlignmentJobRequestDTO&#x60; in &#x60;metadata&#x60;. - When &#x60;cacheable: true&#x60; and &#x60;forceRefresh: false&#x60; matches an existing &#x60;audio_aligned&#x60;   entry in the shared zero-text cache, returns &#x60;200 OK&#x60; immediately with   &#x60;status: completed&#x60; and &#x60;result&#x60; populated, skipping GPU execution and quota debit. - Otherwise validates inputs, verifies Pro entitlement and monthly audio-alignment   quota, and returns &#x60;202 Accepted&#x60; with a pollable &#x60;jobId&#x60;. - Uploaded audio is processed strictly ephemerally and deleted unconditionally after   alignment; neither audio nor raw lyric text is persisted at rest. 
+  /// Firebase Auth (email-verified, non-anonymous) and App Check protected pay-per-use consumable credits endpoint that aligns supplied lyric lines (timed LRC or untimed plain lyrics) against a user-supplied local audio file using vocal separation and CTC forced alignment.  - Accepts &#x60;multipart/form-data&#x60; with compressed user audio (&#x60;&lt;&#x3D; 15 MB&#x60;, &#x60;3s..12 min&#x60;)   and a JSON-encoded &#x60;KaraokeAudioAlignmentJobRequestDTO&#x60; in &#x60;metadata&#x60;. - Validates metadata, audio container, decodable duration, and lyric timeline bounds   before debiting credits or launching GPU work. - When &#x60;cacheable: true&#x60; and &#x60;forceRefresh: false&#x60; matches an existing &#x60;audio_aligned&#x60;   entry in the shared zero-text cache, debits &#x60;-1&#x60; consumable credit and returns   &#x60;200 OK&#x60; immediately with &#x60;status: completed&#x60;, &#x60;result&#x60; populated, and &#x60;expiresAt&#x60;   omitted, skipping GPU execution. - On cache miss, enforces per-user concurrency, hourly submission rate, and 24-hour   auto-refund guards, atomically reserves &#x60;-1&#x60; consumable credit (auto-refunded on   worker failure), stages ephemeral audio, and returns &#x60;202 Accepted&#x60; with a pollable   &#x60;jobId&#x60;. - Uploaded audio is processed strictly ephemerally and deleted unconditionally after   alignment; neither audio nor raw lyric text is persisted at rest. 
   ///
   /// Parameters:
-  /// * [audio] - Compressed user-supplied audio file (`<= 15 MB`, `<= 12 min`; e.g., Opus, AAC/M4A, MP3, FLAC, OGG, WAV).
+  /// * [audio] - Compressed user-supplied audio file (`<= 15 MB`, `3s..12 min`; MP3, FLAC, M4A/MP4, WAV, OGG, Opus, or AAC).
   /// * [metadata] - JSON-encoded `KaraokeAudioAlignmentJobRequestDTO` describing track metadata, lyric lines, caching flags, and optional language hint.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -231,10 +231,10 @@ _responseData = rawData == null ? null : deserialize<GenerateKaraokeTimingsRespo
   }
 
   /// Poll status and result of a karaoke audio forced-alignment job
-  /// Firebase Auth (email-verified, non-anonymous) and App Check protected Pro endpoint returning current lifecycle status, processing stage, and (once terminal) the aligned &#x60;GenerateKaraokeTimingsResponseDTO&#x60; result or structured error for a caller-owned job. Returns &#x60;404&#x60; when the job does not exist, has expired, or belongs to a different user. 
+  /// Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning current lifecycle status, processing stage, and (once terminal) the aligned &#x60;GenerateKaraokeTimingsResponseDTO&#x60; result or structured error for a caller-owned job. Automatically reconciles crashed or timed-out GPU executions, releasing active job locks and refunding credits when applicable. Returns &#x60;404&#x60; when the job ID is malformed, does not exist, has expired, or belongs to a different user. 
   ///
   /// Parameters:
-  /// * [jobId] - Alignment job identifier returned by `createKaraokeAlignmentJob`.
+  /// * [jobId] - Canonical alignment job identifier returned by `createKaraokeAlignmentJob` (`kjob_<16 lowercase hex chars>`).
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -317,6 +317,8 @@ _responseData = rawData == null ? null : deserialize<KaraokeAlignmentJobStatusDT
   /// Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning the caller&#39;s server-authoritative pay-per-use consumable karaoke credit wallet snapshot (&#x60;karaokeCredits/{uid}&#x60;) along with server-configured purchase packs.  - Automatically grants complimentary starter free credits once on the first verified,   non-anonymous user call when configured via Remote Config (&#x60;karaokeStarterFreeCredits&#x60;). 
   ///
   /// Parameters:
+  /// * [flavor] - Optional app flavor or Android applicationId used to select pack catalog overrides.
+  /// * [xAppFlavor] - Optional app flavor header fallback when `flavor` query param is omitted.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -327,6 +329,8 @@ _responseData = rawData == null ? null : deserialize<KaraokeAlignmentJobStatusDT
   /// Returns a [Future] containing a [Response] with a [KaraokeCreditsWalletDTO] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<KaraokeCreditsWalletDTO>> getKaraokeCredits({ 
+    String? flavor,
+    String? xAppFlavor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -338,6 +342,7 @@ _responseData = rawData == null ? null : deserialize<KaraokeAlignmentJobStatusDT
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
+        if (xAppFlavor != null) r'X-App-Flavor': xAppFlavor,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -358,9 +363,14 @@ _responseData = rawData == null ? null : deserialize<KaraokeAlignmentJobStatusDT
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (flavor != null) r'flavor': flavor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,

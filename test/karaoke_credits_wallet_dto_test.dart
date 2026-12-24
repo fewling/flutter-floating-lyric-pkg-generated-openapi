@@ -19,9 +19,15 @@ void main() {
       // TODO
     });
 
-    // Number of complimentary starter karaoke credits granted to this account (0 if none granted).
+    // Total complimentary starter karaoke credits originally granted to this account (0 if none granted).
     // int starterCredits
     test('to test the property `starterCredits`', () async {
+      // TODO
+    });
+
+    // Remaining complimentary starter karaoke credits (consumed starter-first on job reservation and restored up to `min(balance, starterCredits)` on refund). Always populated by hardened backends; optional/nullable for backwards compatibility with legacy wallet payloads (clients may derive `min(balance, max(0, starterCredits - lifetimeConsumed))` when absent).
+    // int starterCreditsRemaining
+    test('to test the property `starterCreditsRemaining`', () async {
       // TODO
     });
 

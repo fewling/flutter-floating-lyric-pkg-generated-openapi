@@ -13,6 +13,8 @@ abstract class _$KaraokeCreditsWalletDTOCWProxy {
 
   KaraokeCreditsWalletDTO starterCredits(int starterCredits);
 
+  KaraokeCreditsWalletDTO starterCreditsRemaining(int? starterCreditsRemaining);
+
   KaraokeCreditsWalletDTO lifetimePurchased(int lifetimePurchased);
 
   KaraokeCreditsWalletDTO lifetimeConsumed(int lifetimeConsumed);
@@ -31,6 +33,7 @@ abstract class _$KaraokeCreditsWalletDTOCWProxy {
     int balance,
     bool starterGranted,
     int starterCredits,
+    int? starterCreditsRemaining,
     int lifetimePurchased,
     int lifetimeConsumed,
     int updatedAtMs,
@@ -55,6 +58,11 @@ class _$KaraokeCreditsWalletDTOCWProxyImpl
   @override
   KaraokeCreditsWalletDTO starterCredits(int starterCredits) =>
       this(starterCredits: starterCredits);
+
+  @override
+  KaraokeCreditsWalletDTO starterCreditsRemaining(
+    int? starterCreditsRemaining,
+  ) => this(starterCreditsRemaining: starterCreditsRemaining);
 
   @override
   KaraokeCreditsWalletDTO lifetimePurchased(int lifetimePurchased) =>
@@ -83,6 +91,7 @@ class _$KaraokeCreditsWalletDTOCWProxyImpl
     Object? balance = const $CopyWithPlaceholder(),
     Object? starterGranted = const $CopyWithPlaceholder(),
     Object? starterCredits = const $CopyWithPlaceholder(),
+    Object? starterCreditsRemaining = const $CopyWithPlaceholder(),
     Object? lifetimePurchased = const $CopyWithPlaceholder(),
     Object? lifetimeConsumed = const $CopyWithPlaceholder(),
     Object? updatedAtMs = const $CopyWithPlaceholder(),
@@ -101,6 +110,11 @@ class _$KaraokeCreditsWalletDTOCWProxyImpl
           ? _value.starterCredits
           // ignore: cast_nullable_to_non_nullable
           : starterCredits as int,
+      starterCreditsRemaining:
+          starterCreditsRemaining == const $CopyWithPlaceholder()
+          ? _value.starterCreditsRemaining
+          // ignore: cast_nullable_to_non_nullable
+          : starterCreditsRemaining as int?,
       lifetimePurchased: lifetimePurchased == const $CopyWithPlaceholder()
           ? _value.lifetimePurchased
           // ignore: cast_nullable_to_non_nullable
@@ -154,6 +168,10 @@ KaraokeCreditsWalletDTO _$KaraokeCreditsWalletDTOFromJson(
       'starterCredits',
       (v) => (v as num).toInt(),
     ),
+    starterCreditsRemaining: $checkedConvert(
+      'starterCreditsRemaining',
+      (v) => (v as num?)?.toInt(),
+    ),
     lifetimePurchased: $checkedConvert(
       'lifetimePurchased',
       (v) => (v as num).toInt(),
@@ -179,6 +197,7 @@ Map<String, dynamic> _$KaraokeCreditsWalletDTOToJson(
   'balance': instance.balance,
   'starterGranted': instance.starterGranted,
   'starterCredits': instance.starterCredits,
+  'starterCreditsRemaining': ?instance.starterCreditsRemaining,
   'lifetimePurchased': instance.lifetimePurchased,
   'lifetimeConsumed': instance.lifetimeConsumed,
   'updatedAtMs': instance.updatedAtMs,

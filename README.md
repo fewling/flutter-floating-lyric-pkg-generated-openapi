@@ -49,7 +49,7 @@ import 'package:floating_lyric_api/floating_lyric_api.dart';
 
 
 final api = FloatingLyricApi().getKaraokeTimingApi();
-final MultipartFile audio = BINARY_DATA_HERE; // MultipartFile | Compressed user-supplied audio file (`<= 15 MB`, `<= 12 min`; e.g., Opus, AAC/M4A, MP3, FLAC, OGG, WAV).
+final MultipartFile audio = BINARY_DATA_HERE; // MultipartFile | Compressed user-supplied audio file (`<= 15 MB`, `3s..12 min`; MP3, FLAC, M4A/MP4, WAV, OGG, Opus, or AAC).
 final String metadata = metadata_example; // String | JSON-encoded `KaraokeAudioAlignmentJobRequestDTO` describing track metadata, lyric lines, caching flags, and optional language hint.
 
 try {
@@ -118,6 +118,8 @@ Class | Method | HTTP request | Description
  - [LyricStudyErrorDTO](doc/LyricStudyErrorDTO.md)
  - [ReadingStyle](doc/ReadingStyle.md)
  - [RubySegmentDTO](doc/RubySegmentDTO.md)
+ - [SyncKaraokeCreditPurchaseRequestDTO](doc/SyncKaraokeCreditPurchaseRequestDTO.md)
+ - [SyncKaraokeCreditPurchaseResponseDTO](doc/SyncKaraokeCreditPurchaseResponseDTO.md)
  - [TranslateQuotaDTO](doc/TranslateQuotaDTO.md)
  - [TranslateQuotaWindow](doc/TranslateQuotaWindow.md)
  - [TranslateRequestDTO](doc/TranslateRequestDTO.md)

@@ -72,8 +72,8 @@ class KaraokeWordSpanDTO {
 
 
 
-      /// Absolute track end timestamp in milliseconds for this word span (`endMs > startMs`).
-          // minimum: 1
+      /// Absolute track end timestamp in milliseconds for this word span (`endMs >= startMs`).
+          // minimum: 0
   @JsonKey(
     
     name: r'endMs',

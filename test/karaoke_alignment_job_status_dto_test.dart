@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the entity
 
   group(KaraokeAlignmentJobStatusDTO, () {
-    // Unique identifier for the alignment job.
+    // Unique identifier for the alignment job (canonical format `kjob_<16 lowercase hex chars>`).
     // String jobId
     test('to test the property `jobId`', () async {
       // TODO
@@ -31,7 +31,7 @@ void main() {
       // TODO
     });
 
-    // UTC RFC 3339 timestamp when this transient job record expires and is purged.
+    // UTC RFC 3339 timestamp when this transient job record expires and is purged (omitted on synchronous `200 OK` cache hits).
     // DateTime expiresAt
     test('to test the property `expiresAt`', () async {
       // TODO

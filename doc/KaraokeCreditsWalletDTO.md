@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **balance** | **int** | Current available consumable karaoke credit balance. | 
 **starterGranted** | **bool** | Whether complimentary starter karaoke credits have already been granted to this account. | 
-**starterCredits** | **int** | Number of complimentary starter karaoke credits granted to this account (0 if none granted). | 
+**starterCredits** | **int** | Total complimentary starter karaoke credits originally granted to this account (0 if none granted). | 
+**starterCreditsRemaining** | **int** | Remaining complimentary starter karaoke credits (consumed starter-first on job reservation and restored up to `min(balance, starterCredits)` on refund). Always populated by hardened backends; optional/nullable for backwards compatibility with legacy wallet payloads (clients may derive `min(balance, max(0, starterCredits - lifetimeConsumed))` when absent). | [optional] 
 **lifetimePurchased** | **int** | Cumulative gross consumable karaoke credits purchased by this account. | 
 **lifetimeConsumed** | **int** | Cumulative net consumable karaoke credits consumed by completed alignment jobs. | 
 **updatedAtMs** | **int** | Unix epoch timestamp in milliseconds when the credit wallet was last updated. | 

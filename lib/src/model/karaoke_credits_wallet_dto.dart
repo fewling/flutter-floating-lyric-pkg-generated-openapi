@@ -28,6 +28,8 @@ class KaraokeCreditsWalletDTO {
 
     required  this.starterCredits,
 
+     this.starterCreditsRemaining,
+
     required  this.lifetimePurchased,
 
     required  this.lifetimeConsumed,
@@ -64,7 +66,7 @@ class KaraokeCreditsWalletDTO {
 
 
 
-      /// Number of complimentary starter karaoke credits granted to this account (0 if none granted).
+      /// Total complimentary starter karaoke credits originally granted to this account (0 if none granted).
           // minimum: 0
   @JsonKey(
     
@@ -75,6 +77,20 @@ class KaraokeCreditsWalletDTO {
 
 
   final int starterCredits;
+
+
+
+      /// Remaining complimentary starter karaoke credits (consumed starter-first on job reservation and restored up to `min(balance, starterCredits)` on refund). Always populated by hardened backends; optional/nullable for backwards compatibility with legacy wallet payloads (clients may derive `min(balance, max(0, starterCredits - lifetimeConsumed))` when absent).
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'starterCreditsRemaining',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? starterCreditsRemaining;
 
 
 
@@ -143,6 +159,7 @@ class KaraokeCreditsWalletDTO {
             balance,
             starterGranted,
             starterCredits,
+            starterCreditsRemaining,
             lifetimePurchased,
             lifetimeConsumed,
             updatedAtMs,
@@ -152,6 +169,7 @@ class KaraokeCreditsWalletDTO {
             other.balance,
             other.starterGranted,
             other.starterCredits,
+            other.starterCreditsRemaining,
             other.lifetimePurchased,
             other.lifetimeConsumed,
             other.updatedAtMs,
@@ -166,6 +184,7 @@ class KaraokeCreditsWalletDTO {
         balance,
         starterGranted,
         starterCredits,
+        starterCreditsRemaining,
         lifetimePurchased,
         lifetimeConsumed,
         updatedAtMs,

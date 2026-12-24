@@ -9,7 +9,7 @@ void main() {
   group(KaraokeTimingApi, () {
     // Create an asynchronous karaoke audio forced-alignment job
     //
-    // Firebase Auth (email-verified, non-anonymous) and App Check protected Pro endpoint that aligns supplied lyric lines (timed LRC or untimed plain lyrics) against a user-supplied local audio file using vocal separation and CTC forced alignment.  - Accepts `multipart/form-data` with compressed user audio (`<= 15 MB`, `<= 12 min`)   and a JSON-encoded `KaraokeAudioAlignmentJobRequestDTO` in `metadata`. - When `cacheable: true` and `forceRefresh: false` matches an existing `audio_aligned`   entry in the shared zero-text cache, returns `200 OK` immediately with   `status: completed` and `result` populated, skipping GPU execution and quota debit. - Otherwise validates inputs, verifies Pro entitlement and monthly audio-alignment   quota, and returns `202 Accepted` with a pollable `jobId`. - Uploaded audio is processed strictly ephemerally and deleted unconditionally after   alignment; neither audio nor raw lyric text is persisted at rest. 
+    // Firebase Auth (email-verified, non-anonymous) and App Check protected pay-per-use consumable credits endpoint that aligns supplied lyric lines (timed LRC or untimed plain lyrics) against a user-supplied local audio file using vocal separation and CTC forced alignment.  - Accepts `multipart/form-data` with compressed user audio (`<= 15 MB`, `3s..12 min`)   and a JSON-encoded `KaraokeAudioAlignmentJobRequestDTO` in `metadata`. - Validates metadata, audio container, decodable duration, and lyric timeline bounds   before debiting credits or launching GPU work. - When `cacheable: true` and `forceRefresh: false` matches an existing `audio_aligned`   entry in the shared zero-text cache, debits `-1` consumable credit and returns   `200 OK` immediately with `status: completed`, `result` populated, and `expiresAt`   omitted, skipping GPU execution. - On cache miss, enforces per-user concurrency, hourly submission rate, and 24-hour   auto-refund guards, atomically reserves `-1` consumable credit (auto-refunded on   worker failure), stages ephemeral audio, and returns `202 Accepted` with a pollable   `jobId`. - Uploaded audio is processed strictly ephemerally and deleted unconditionally after   alignment; neither audio nor raw lyric text is persisted at rest. 
     //
     //Future<KaraokeAlignmentJobStatusDTO> createKaraokeAlignmentJob(MultipartFile audio, String metadata) async
     test('test createKaraokeAlignmentJob', () async {
@@ -27,7 +27,7 @@ void main() {
 
     // Poll status and result of a karaoke audio forced-alignment job
     //
-    // Firebase Auth (email-verified, non-anonymous) and App Check protected Pro endpoint returning current lifecycle status, processing stage, and (once terminal) the aligned `GenerateKaraokeTimingsResponseDTO` result or structured error for a caller-owned job. Returns `404` when the job does not exist, has expired, or belongs to a different user. 
+    // Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning current lifecycle status, processing stage, and (once terminal) the aligned `GenerateKaraokeTimingsResponseDTO` result or structured error for a caller-owned job. Automatically reconciles crashed or timed-out GPU executions, releasing active job locks and refunding credits when applicable. Returns `404` when the job ID is malformed, does not exist, has expired, or belongs to a different user. 
     //
     //Future<KaraokeAlignmentJobStatusDTO> getKaraokeAlignmentJob(String jobId) async
     test('test getKaraokeAlignmentJob', () async {
@@ -38,7 +38,7 @@ void main() {
     //
     // Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning the caller's server-authoritative pay-per-use consumable karaoke credit wallet snapshot (`karaokeCredits/{uid}`) along with server-configured purchase packs.  - Automatically grants complimentary starter free credits once on the first verified,   non-anonymous user call when configured via Remote Config (`karaokeStarterFreeCredits`). 
     //
-    //Future<KaraokeCreditsWalletDTO> getKaraokeCredits() async
+    //Future<KaraokeCreditsWalletDTO> getKaraokeCredits({ String flavor, String xAppFlavor }) async
     test('test getKaraokeCredits', () async {
       // TODO
     });

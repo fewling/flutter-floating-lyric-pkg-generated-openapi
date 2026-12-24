@@ -53,6 +53,8 @@ export 'package:floating_lyric_api/src/model/lyric_study_error_code.dart';
 export 'package:floating_lyric_api/src/model/lyric_study_error_dto.dart';
 export 'package:floating_lyric_api/src/model/reading_style.dart';
 export 'package:floating_lyric_api/src/model/ruby_segment_dto.dart';
+export 'package:floating_lyric_api/src/model/sync_karaoke_credit_purchase_request_dto.dart';
+export 'package:floating_lyric_api/src/model/sync_karaoke_credit_purchase_response_dto.dart';
 export 'package:floating_lyric_api/src/model/translate_quota_dto.dart';
 export 'package:floating_lyric_api/src/model/translate_quota_window.dart';
 export 'package:floating_lyric_api/src/model/translate_request_dto.dart';

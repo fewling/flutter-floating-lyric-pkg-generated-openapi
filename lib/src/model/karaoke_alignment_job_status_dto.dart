@@ -38,7 +38,7 @@ class KaraokeAlignmentJobStatusDTO {
      this.error,
   });
 
-      /// Unique identifier for the alignment job.
+      /// Unique identifier for the alignment job (canonical format `kjob_<16 lowercase hex chars>`).
   @JsonKey(
     
     name: r'jobId',
@@ -80,7 +80,7 @@ class KaraokeAlignmentJobStatusDTO {
 
 
       /// Recommended polling delay in milliseconds while the job is queued or processing.
-          // minimum: 250
+          // minimum: 0
   @JsonKey(
     
     name: r'pollAfterMs',
@@ -93,7 +93,7 @@ class KaraokeAlignmentJobStatusDTO {
 
 
 
-      /// UTC RFC 3339 timestamp when this transient job record expires and is purged.
+      /// UTC RFC 3339 timestamp when this transient job record expires and is purged (omitted on synchronous `200 OK` cache hits).
   @JsonKey(
     
     name: r'expiresAt',

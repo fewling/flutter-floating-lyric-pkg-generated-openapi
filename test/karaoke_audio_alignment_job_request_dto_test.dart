@@ -24,7 +24,7 @@ void main() {
       // TODO
     });
 
-    // Requested karaoke word-timing payload schema version.
+    // Requested karaoke word-timing payload schema version (currently `1`).
     // int schemaVersion (default value: 1)
     test('to test the property `schemaVersion`', () async {
       // TODO
@@ -42,7 +42,7 @@ void main() {
       // TODO
     });
 
-    // Optional ISO/BCP-47 shorthand language hint for script-aware vocal romanization (e.g., \"en\", \"zh\", \"yue\", \"ja\", \"ko\").
+    // Optional ISO/BCP-47 language hint for script-aware vocal romanization (e.g., \"en\", \"zh\", \"zh-Hant-HK\", \"yue\", \"ja\", \"ko\").
     // String languageHint
     test('to test the property `languageHint`', () async {
       // TODO

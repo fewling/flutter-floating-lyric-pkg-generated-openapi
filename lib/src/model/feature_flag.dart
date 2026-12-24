@@ -206,7 +206,7 @@ class FeatureFlag {
 
 
 
-      /// Master kill switch for Pro Karaoke Studio Audio Forced-Alignment (server-default false). Optional so older cached Remote Config payloads still parse.
+      /// Master kill switch for Karaoke Studio Audio Forced-Alignment (pay-per-use consumable credits; server-default false). Optional so older cached Remote Config payloads still parse.
   @JsonKey(
     defaultValue: false,
     name: r'isKaraokeAudioSyncEnabled',
@@ -219,7 +219,7 @@ class FeatureFlag {
 
 
 
-      /// Monthly audio-aligned karaoke songs quota for Pro subscribers (defaults to 50 when absent).
+      /// Legacy monthly audio-aligned karaoke songs quota retained for backwards compatibility (defaults to 50 when absent; Studio audio alignment uses pay-per-use consumable credits).
           // minimum: 0
   @JsonKey(
     defaultValue: 50,

@@ -80,7 +80,7 @@ class GenerateKaraokeTimingsResponseDTO {
 
 
 
-      /// Optional AI model identifier used to generate the karaoke timings.
+      /// Optional AI or alignment model identifier used to generate the karaoke timings.
   @JsonKey(
     
     name: r'modelUsed',
@@ -106,7 +106,7 @@ class GenerateKaraokeTimingsResponseDTO {
 
 
 
-      /// Optional remaining monthly Pro karaoke generation quota after this request.
+      /// Optional remaining monthly Pro karaoke generation quota after this request (populated by Phase 1 AI prosodic timing).
           // minimum: 0
   @JsonKey(
     
@@ -120,7 +120,7 @@ class GenerateKaraokeTimingsResponseDTO {
 
 
 
-      /// Optional remaining consumable karaoke credit balance after this request.
+      /// Optional remaining consumable karaoke credit balance after this request (populated by Studio audio forced-alignment).
           // minimum: 0
   @JsonKey(
     

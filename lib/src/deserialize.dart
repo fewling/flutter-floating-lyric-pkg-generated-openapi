@@ -32,6 +32,8 @@ import 'package:floating_lyric_api/src/model/lyric_line_reading_dto.dart';
 import 'package:floating_lyric_api/src/model/lyric_reading_line_input_dto.dart';
 import 'package:floating_lyric_api/src/model/lyric_study_error_dto.dart';
 import 'package:floating_lyric_api/src/model/ruby_segment_dto.dart';
+import 'package:floating_lyric_api/src/model/sync_karaoke_credit_purchase_request_dto.dart';
+import 'package:floating_lyric_api/src/model/sync_karaoke_credit_purchase_response_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_quota_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_request_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_response_dto.dart';
@@ -149,6 +151,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'RubySegmentDTO':
           return RubySegmentDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SyncKaraokeCreditPurchaseRequestDTO':
+          return SyncKaraokeCreditPurchaseRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SyncKaraokeCreditPurchaseResponseDTO':
+          return SyncKaraokeCreditPurchaseResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateQuotaDTO':
           return TranslateQuotaDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateQuotaWindow':

@@ -25,7 +25,7 @@ void main() {
       // TODO
     });
 
-    // Absolute track end timestamp in milliseconds for this word span (`endMs > startMs`).
+    // Absolute track end timestamp in milliseconds for this word span (`endMs >= startMs`).
     // int endMs
     test('to test the property `endMs`', () async {
       // TODO

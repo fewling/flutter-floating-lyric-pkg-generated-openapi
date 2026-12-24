@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 Create an asynchronous karaoke audio forced-alignment job
 
-Firebase Auth (email-verified, non-anonymous) and App Check protected Pro endpoint that aligns supplied lyric lines (timed LRC or untimed plain lyrics) against a user-supplied local audio file using vocal separation and CTC forced alignment.  - Accepts `multipart/form-data` with compressed user audio (`<= 15 MB`, `<= 12 min`)   and a JSON-encoded `KaraokeAudioAlignmentJobRequestDTO` in `metadata`. - When `cacheable: true` and `forceRefresh: false` matches an existing `audio_aligned`   entry in the shared zero-text cache, returns `200 OK` immediately with   `status: completed` and `result` populated, skipping GPU execution and quota debit. - Otherwise validates inputs, verifies Pro entitlement and monthly audio-alignment   quota, and returns `202 Accepted` with a pollable `jobId`. - Uploaded audio is processed strictly ephemerally and deleted unconditionally after   alignment; neither audio nor raw lyric text is persisted at rest. 
+Firebase Auth (email-verified, non-anonymous) and App Check protected pay-per-use consumable credits endpoint that aligns supplied lyric lines (timed LRC or untimed plain lyrics) against a user-supplied local audio file using vocal separation and CTC forced alignment.  - Accepts `multipart/form-data` with compressed user audio (`<= 15 MB`, `3s..12 min`)   and a JSON-encoded `KaraokeAudioAlignmentJobRequestDTO` in `metadata`. - Validates metadata, audio container, decodable duration, and lyric timeline bounds   before debiting credits or launching GPU work. - When `cacheable: true` and `forceRefresh: false` matches an existing `audio_aligned`   entry in the shared zero-text cache, debits `-1` consumable credit and returns   `200 OK` immediately with `status: completed`, `result` populated, and `expiresAt`   omitted, skipping GPU execution. - On cache miss, enforces per-user concurrency, hourly submission rate, and 24-hour   auto-refund guards, atomically reserves `-1` consumable credit (auto-refunded on   worker failure), stages ephemeral audio, and returns `202 Accepted` with a pollable   `jobId`. - Uploaded audio is processed strictly ephemerally and deleted unconditionally after   alignment; neither audio nor raw lyric text is persisted at rest. 
 
 ### Example
 ```dart
@@ -31,7 +31,7 @@ import 'package:floating_lyric_api/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('firebaseAppCheck').apiKeyPrefix = 'Bearer';
 
 final api = FloatingLyricApi().getKaraokeTimingApi();
-final MultipartFile audio = BINARY_DATA_HERE; // MultipartFile | Compressed user-supplied audio file (`<= 15 MB`, `<= 12 min`; e.g., Opus, AAC/M4A, MP3, FLAC, OGG, WAV).
+final MultipartFile audio = BINARY_DATA_HERE; // MultipartFile | Compressed user-supplied audio file (`<= 15 MB`, `3s..12 min`; MP3, FLAC, M4A/MP4, WAV, OGG, Opus, or AAC).
 final String metadata = metadata_example; // String | JSON-encoded `KaraokeAudioAlignmentJobRequestDTO` describing track metadata, lyric lines, caching flags, and optional language hint.
 
 try {
@@ -46,7 +46,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **audio** | **MultipartFile**| Compressed user-supplied audio file (`<= 15 MB`, `<= 12 min`; e.g., Opus, AAC/M4A, MP3, FLAC, OGG, WAV). | 
+ **audio** | **MultipartFile**| Compressed user-supplied audio file (`<= 15 MB`, `3s..12 min`; MP3, FLAC, M4A/MP4, WAV, OGG, Opus, or AAC). | 
  **metadata** | **String**| JSON-encoded `KaraokeAudioAlignmentJobRequestDTO` describing track metadata, lyric lines, caching flags, and optional language hint. | 
 
 ### Return type
@@ -116,7 +116,7 @@ Name | Type | Description  | Notes
 
 Poll status and result of a karaoke audio forced-alignment job
 
-Firebase Auth (email-verified, non-anonymous) and App Check protected Pro endpoint returning current lifecycle status, processing stage, and (once terminal) the aligned `GenerateKaraokeTimingsResponseDTO` result or structured error for a caller-owned job. Returns `404` when the job does not exist, has expired, or belongs to a different user. 
+Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning current lifecycle status, processing stage, and (once terminal) the aligned `GenerateKaraokeTimingsResponseDTO` result or structured error for a caller-owned job. Automatically reconciles crashed or timed-out GPU executions, releasing active job locks and refunding credits when applicable. Returns `404` when the job ID is malformed, does not exist, has expired, or belongs to a different user. 
 
 ### Example
 ```dart
@@ -127,7 +127,7 @@ import 'package:floating_lyric_api/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('firebaseAppCheck').apiKeyPrefix = 'Bearer';
 
 final api = FloatingLyricApi().getKaraokeTimingApi();
-final String jobId = jobId_example; // String | Alignment job identifier returned by `createKaraokeAlignmentJob`.
+final String jobId = jobId_example; // String | Canonical alignment job identifier returned by `createKaraokeAlignmentJob` (`kjob_<16 lowercase hex chars>`).
 
 try {
     final response = api.getKaraokeAlignmentJob(jobId);
@@ -141,7 +141,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **jobId** | **String**| Alignment job identifier returned by `createKaraokeAlignmentJob`. | 
+ **jobId** | **String**| Canonical alignment job identifier returned by `createKaraokeAlignmentJob` (`kjob_<16 lowercase hex chars>`). | 
 
 ### Return type
 
@@ -159,7 +159,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getKaraokeCredits**
-> KaraokeCreditsWalletDTO getKaraokeCredits()
+> KaraokeCreditsWalletDTO getKaraokeCredits(flavor, xAppFlavor)
 
 Fetch the caller's consumable karaoke credit wallet and available packs
 
@@ -174,9 +174,11 @@ import 'package:floating_lyric_api/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('firebaseAppCheck').apiKeyPrefix = 'Bearer';
 
 final api = FloatingLyricApi().getKaraokeTimingApi();
+final String flavor = flavor_example; // String | Optional app flavor or Android applicationId used to select pack catalog overrides.
+final String xAppFlavor = xAppFlavor_example; // String | Optional app flavor header fallback when `flavor` query param is omitted.
 
 try {
-    final response = api.getKaraokeCredits();
+    final response = api.getKaraokeCredits(flavor, xAppFlavor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling KaraokeTimingApi->getKaraokeCredits: $e\n');
@@ -184,7 +186,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **flavor** | **String**| Optional app flavor or Android applicationId used to select pack catalog overrides. | [optional] 
+ **xAppFlavor** | **String**| Optional app flavor header fallback when `flavor` query param is omitted. | [optional] 
 
 ### Return type
 

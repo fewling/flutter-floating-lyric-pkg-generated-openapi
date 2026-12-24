@@ -119,19 +119,28 @@ const _$KaraokeTimingErrorDTOCodeEnumEnumMap = {
   KaraokeTimingErrorDTOCodeEnum.generationDisabled: 'generation_disabled',
   KaraokeTimingErrorDTOCodeEnum.invalidRequest: 'invalid_request',
   KaraokeTimingErrorDTOCodeEnum.unauthenticated: 'unauthenticated',
+  KaraokeTimingErrorDTOCodeEnum.appCheckFailed: 'app_check_failed',
   KaraokeTimingErrorDTOCodeEnum.emailNotVerified: 'email_not_verified',
+  KaraokeTimingErrorDTOCodeEnum.anonymousNotAllowed: 'anonymous_not_allowed',
   KaraokeTimingErrorDTOCodeEnum.proRequired: 'pro_required',
   KaraokeTimingErrorDTOCodeEnum.quotaExceeded: 'quota_exceeded',
   KaraokeTimingErrorDTOCodeEnum.validationFailed: 'validation_failed',
   KaraokeTimingErrorDTOCodeEnum.generationFailed: 'generation_failed',
+  KaraokeTimingErrorDTOCodeEnum.internalError: 'internal_error',
   KaraokeTimingErrorDTOCodeEnum.audioTooLarge: 'audio_too_large',
   KaraokeTimingErrorDTOCodeEnum.audioTooLong: 'audio_too_long',
+  KaraokeTimingErrorDTOCodeEnum.audioTooShort: 'audio_too_short',
+  KaraokeTimingErrorDTOCodeEnum.audioLyricsDurationMismatch:
+      'audio_lyrics_duration_mismatch',
   KaraokeTimingErrorDTOCodeEnum.unsupportedAudioFormat:
       'unsupported_audio_format',
   KaraokeTimingErrorDTOCodeEnum.jobNotFound: 'job_not_found',
   KaraokeTimingErrorDTOCodeEnum.alignmentFailed: 'alignment_failed',
+  KaraokeTimingErrorDTOCodeEnum.noVocalsDetected: 'no_vocals_detected',
   KaraokeTimingErrorDTOCodeEnum.tooManyConcurrentJobs:
       'too_many_concurrent_jobs',
+  KaraokeTimingErrorDTOCodeEnum.rateLimitExceeded: 'rate_limit_exceeded',
+  KaraokeTimingErrorDTOCodeEnum.refundCapExceeded: 'refund_cap_exceeded',
   KaraokeTimingErrorDTOCodeEnum.insufficientCredits: 'insufficient_credits',
   KaraokeTimingErrorDTOCodeEnum.unknownDefaultOpenApi:
       'unknown_default_open_api',
