@@ -19,6 +19,8 @@ abstract class _$TranslateRequestDTOCWProxy {
 
   TranslateRequestDTO forceRefresh(bool? forceRefresh);
 
+  TranslateRequestDTO useCredit(bool? useCredit);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TranslateRequestDTO(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -32,6 +34,7 @@ abstract class _$TranslateRequestDTOCWProxy {
     bool? cacheable,
     String? sourceKey,
     bool? forceRefresh,
+    bool? useCredit,
   });
 }
 
@@ -64,6 +67,9 @@ class _$TranslateRequestDTOCWProxyImpl implements _$TranslateRequestDTOCWProxy {
       this(forceRefresh: forceRefresh);
 
   @override
+  TranslateRequestDTO useCredit(bool? useCredit) => this(useCredit: useCredit);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TranslateRequestDTO(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -77,6 +83,7 @@ class _$TranslateRequestDTOCWProxyImpl implements _$TranslateRequestDTOCWProxy {
     Object? cacheable = const $CopyWithPlaceholder(),
     Object? sourceKey = const $CopyWithPlaceholder(),
     Object? forceRefresh = const $CopyWithPlaceholder(),
+    Object? useCredit = const $CopyWithPlaceholder(),
   }) {
     return TranslateRequestDTO(
       lrc: lrc == const $CopyWithPlaceholder()
@@ -103,6 +110,10 @@ class _$TranslateRequestDTOCWProxyImpl implements _$TranslateRequestDTOCWProxy {
           ? _value.forceRefresh
           // ignore: cast_nullable_to_non_nullable
           : forceRefresh as bool?,
+      useCredit: useCredit == const $CopyWithPlaceholder()
+          ? _value.useCredit
+          // ignore: cast_nullable_to_non_nullable
+          : useCredit as bool?,
     );
   }
 }
@@ -134,6 +145,7 @@ TranslateRequestDTO _$TranslateRequestDTOFromJson(Map<String, dynamic> json) =>
           'forceRefresh',
           (v) => v as bool? ?? false,
         ),
+        useCredit: $checkedConvert('useCredit', (v) => v as bool? ?? false),
       );
       return val;
     });
@@ -147,4 +159,5 @@ Map<String, dynamic> _$TranslateRequestDTOToJson(
   'cacheable': ?instance.cacheable,
   'sourceKey': ?instance.sourceKey,
   'forceRefresh': ?instance.forceRefresh,
+  'useCredit': ?instance.useCredit,
 };

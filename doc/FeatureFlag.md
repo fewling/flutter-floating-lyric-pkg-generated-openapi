@@ -25,6 +25,9 @@ Name | Type | Description | Notes
 **karaokeStarterFreeCredits** | **int** | Complimentary starter consumable karaoke credits auto-granted once on first verified non-anonymous user wallet access (defaults to 2 when absent). | [optional] [default to 2]
 **freeDailyTranslationLimit** | **int** | Daily AI translation limit for free-tier accounts (defaults to 5 when absent). | [optional] 
 **proHourlyTranslationLimit** | **int** | Hourly fair-use AI translation limit for Pro accounts (defaults to 100 when absent). | [optional] 
+**isRomanizationEnabled** | **bool** | Master kill switch for Sing-Along Romanization (`POST /v1/lyrics/romanize`; server-default false). Optional so older cached Remote Config payloads still parse. | [optional] [default to false]
+**enableUnifiedTranslationCredits** | **bool** | Remote Config gate enabling unified consumable credits (`karaokeCredits/{uid}`) for AI translation beyond the free daily tier (server-default false so production behavior is unchanged until explicitly enabled). Optional so older cached Remote Config payloads still parse. | [optional] [default to false]
+**translationCreditCost** | **int** | Number of consumable credits debited from the unified credits wallet (`karaokeCredits/{uid}`) per credit-backed AI translation when `enableUnifiedTranslationCredits` is true (defaults to 1 when absent). Optional so older cached Remote Config payloads still parse. | [optional] [default to 1]
 **aiTranslatorProviders** | [**List&lt;AITranslatorProvider&gt;**](AITranslatorProvider.md) | List of available AI translator providers. | 
 **versionGate** | [**VersionGate**](VersionGate.md) |  | [optional] 
 

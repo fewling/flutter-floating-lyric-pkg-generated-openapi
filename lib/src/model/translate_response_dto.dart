@@ -31,6 +31,10 @@ class TranslateResponseDTO {
      this.tier,
 
      this.quota,
+
+     this.creditConsumed,
+
+     this.creditsRemaining,
   });
 
       /// Translated content returned by the AI model
@@ -72,7 +76,7 @@ class TranslateResponseDTO {
 
 
 
-      /// Effective account subscription tier.
+      /// Execution billing tier for an AI translation response: - `free`: Served within the generous free daily translation tier (or shared cache). - `credit`: Served using consumable credits from the unified credits wallet (`karaokeCredits/{uid}`) when Remote Config `enableUnifiedTranslationCredits` is enabled. - `pro`: Legacy enum value retained strictly for backwards compatibility with `0.0.15+15` consumers; unified translation credits use `free` and `credit`. 
   @JsonKey(
     
     name: r'tier',
@@ -98,6 +102,33 @@ class TranslateResponseDTO {
 
 
 
+      /// True when consumable credits (`translationCreditCost`) were debited from the unified credits wallet (`karaokeCredits/{uid}`) for this translation; false or omitted for free daily tier or cache hits.
+  @JsonKey(
+    
+    name: r'creditConsumed',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? creditConsumed;
+
+
+
+      /// Optional remaining consumable credit balance in the unified credits wallet (`karaokeCredits/{uid}`) after this translation when unified translation credits are enabled.
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'creditsRemaining',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? creditsRemaining;
+
+
+
 
     bool operator ==(Object other) {
       return identical(this, other) ||
@@ -110,6 +141,8 @@ class TranslateResponseDTO {
             modelUsed,
             tier,
             quota,
+            creditConsumed,
+            creditsRemaining,
         ],
         [
             other.content,
@@ -117,6 +150,8 @@ class TranslateResponseDTO {
             other.modelUsed,
             other.tier,
             other.quota,
+            other.creditConsumed,
+            other.creditsRemaining,
         ]
       );
     }
@@ -129,6 +164,8 @@ class TranslateResponseDTO {
         modelUsed,
         tier,
         quota,
+        creditConsumed,
+        creditsRemaining,
     ],);
 
   factory TranslateResponseDTO.fromJson(Map<String, dynamic> json) => _$TranslateResponseDTOFromJson(json);
@@ -142,10 +179,12 @@ class TranslateResponseDTO {
 
 }
 
-/// Effective account subscription tier.
+/// Execution billing tier for an AI translation response: - `free`: Served within the generous free daily translation tier (or shared cache). - `credit`: Served using consumable credits from the unified credits wallet (`karaokeCredits/{uid}`) when Remote Config `enableUnifiedTranslationCredits` is enabled. - `pro`: Legacy enum value retained strictly for backwards compatibility with `0.0.15+15` consumers; unified translation credits use `free` and `credit`. 
 enum TranslateResponseDTOTierEnum {
 @JsonValue(r'free')
 free(r'free'),
+@JsonValue(r'credit')
+credit(r'credit'),
 @JsonValue(r'pro')
 pro(r'pro'),
 @JsonValue(r'unknown_default_open_api')

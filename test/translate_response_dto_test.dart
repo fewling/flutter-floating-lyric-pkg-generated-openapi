@@ -25,7 +25,7 @@ void main() {
       // TODO
     });
 
-    // Effective account subscription tier.
+    // Execution billing tier for an AI translation response: - `free`: Served within the generous free daily translation tier (or shared cache). - `credit`: Served using consumable credits from the unified credits wallet (`karaokeCredits/{uid}`) when Remote Config `enableUnifiedTranslationCredits` is enabled. - `pro`: Legacy enum value retained strictly for backwards compatibility with `0.0.15+15` consumers; unified translation credits use `free` and `credit`. 
     // String tier
     test('to test the property `tier`', () async {
       // TODO
@@ -33,6 +33,18 @@ void main() {
 
     // TranslateQuotaDTO quota
     test('to test the property `quota`', () async {
+      // TODO
+    });
+
+    // True when consumable credits (`translationCreditCost`) were debited from the unified credits wallet (`karaokeCredits/{uid}`) for this translation; false or omitted for free daily tier or cache hits.
+    // bool creditConsumed
+    test('to test the property `creditConsumed`', () async {
+      // TODO
+    });
+
+    // Optional remaining consumable credit balance in the unified credits wallet (`karaokeCredits/{uid}`) after this translation when unified translation credits are enabled.
+    // int creditsRemaining
+    test('to test the property `creditsRemaining`', () async {
       // TODO
     });
 

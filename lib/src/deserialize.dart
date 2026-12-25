@@ -31,9 +31,15 @@ import 'package:floating_lyric_api/src/model/key_expression_dto.dart';
 import 'package:floating_lyric_api/src/model/lyric_line_reading_dto.dart';
 import 'package:floating_lyric_api/src/model/lyric_reading_line_input_dto.dart';
 import 'package:floating_lyric_api/src/model/lyric_study_error_dto.dart';
+import 'package:floating_lyric_api/src/model/romanize_error_dto.dart';
+import 'package:floating_lyric_api/src/model/romanize_line_input_dto.dart';
+import 'package:floating_lyric_api/src/model/romanize_line_output_dto.dart';
+import 'package:floating_lyric_api/src/model/romanize_lyrics_request_dto.dart';
+import 'package:floating_lyric_api/src/model/romanize_lyrics_response_dto.dart';
 import 'package:floating_lyric_api/src/model/ruby_segment_dto.dart';
 import 'package:floating_lyric_api/src/model/sync_karaoke_credit_purchase_request_dto.dart';
 import 'package:floating_lyric_api/src/model/sync_karaoke_credit_purchase_response_dto.dart';
+import 'package:floating_lyric_api/src/model/translate_error_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_quota_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_request_dto.dart';
 import 'package:floating_lyric_api/src/model/translate_response_dto.dart';
@@ -149,12 +155,33 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'ReadingStyle':
           
           
+        case 'RomanizationStyle':
+          
+          
+        case 'RomanizeErrorCode':
+          
+          
+        case 'RomanizeErrorDTO':
+          return RomanizeErrorDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RomanizeLineInputDTO':
+          return RomanizeLineInputDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RomanizeLineOutputDTO':
+          return RomanizeLineOutputDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RomanizeLyricsRequestDTO':
+          return RomanizeLyricsRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RomanizeLyricsResponseDTO':
+          return RomanizeLyricsResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'RubySegmentDTO':
           return RubySegmentDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SyncKaraokeCreditPurchaseRequestDTO':
           return SyncKaraokeCreditPurchaseRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SyncKaraokeCreditPurchaseResponseDTO':
           return SyncKaraokeCreditPurchaseResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TranslateErrorCode':
+          
+          
+        case 'TranslateErrorDTO':
+          return TranslateErrorDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateQuotaDTO':
           return TranslateQuotaDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateQuotaWindow':
@@ -164,6 +191,9 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return TranslateRequestDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TranslateResponseDTO':
           return TranslateResponseDTO.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TranslateTier':
+          
+          
         case 'VersionGate':
           return VersionGate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'VisualBackdropDTO':

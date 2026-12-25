@@ -7,37 +7,37 @@ void main() {
   // TODO add properties to the entity
 
   group(KaraokeCreditsWalletDTO, () {
-    // Current available consumable karaoke credit balance.
+    // Current available consumable credit balance.
     // int balance
     test('to test the property `balance`', () async {
       // TODO
     });
 
-    // Whether complimentary starter karaoke credits have already been granted to this account.
+    // Whether complimentary starter credits have already been granted to this account.
     // bool starterGranted
     test('to test the property `starterGranted`', () async {
       // TODO
     });
 
-    // Total complimentary starter karaoke credits originally granted to this account (0 if none granted).
+    // Total complimentary starter credits originally granted to this account (0 if none granted).
     // int starterCredits
     test('to test the property `starterCredits`', () async {
       // TODO
     });
 
-    // Remaining complimentary starter karaoke credits (consumed starter-first on job reservation and restored up to `min(balance, starterCredits)` on refund). Always populated by hardened backends; optional/nullable for backwards compatibility with legacy wallet payloads (clients may derive `min(balance, max(0, starterCredits - lifetimeConsumed))` when absent).
+    // Remaining complimentary starter credits (consumed starter-first on debit and restored up to `min(balance, starterCredits)` on refund). Always populated by hardened backends; optional/nullable for backwards compatibility with legacy wallet payloads (clients may derive `min(balance, max(0, starterCredits - lifetimeConsumed))` when absent).
     // int starterCreditsRemaining
     test('to test the property `starterCreditsRemaining`', () async {
       // TODO
     });
 
-    // Cumulative gross consumable karaoke credits purchased by this account.
+    // Cumulative gross consumable credits purchased by this account.
     // int lifetimePurchased
     test('to test the property `lifetimePurchased`', () async {
       // TODO
     });
 
-    // Cumulative net consumable karaoke credits consumed by completed alignment jobs.
+    // Cumulative net consumable credits consumed across completed alignment jobs and (when `enableUnifiedTranslationCredits` is enabled) credit-backed AI translations.
     // int lifetimeConsumed
     test('to test the property `lifetimeConsumed`', () async {
       // TODO

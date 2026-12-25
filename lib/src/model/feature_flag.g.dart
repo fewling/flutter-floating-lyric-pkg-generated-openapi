@@ -41,6 +41,14 @@ abstract class _$FeatureFlagCWProxy {
 
   FeatureFlag proHourlyTranslationLimit(int? proHourlyTranslationLimit);
 
+  FeatureFlag isRomanizationEnabled(bool? isRomanizationEnabled);
+
+  FeatureFlag enableUnifiedTranslationCredits(
+    bool? enableUnifiedTranslationCredits,
+  );
+
+  FeatureFlag translationCreditCost(int? translationCreditCost);
+
   FeatureFlag aiTranslatorProviders(
     List<AITranslatorProvider> aiTranslatorProviders,
   );
@@ -71,6 +79,9 @@ abstract class _$FeatureFlagCWProxy {
     int? karaokeStarterFreeCredits,
     int? freeDailyTranslationLimit,
     int? proHourlyTranslationLimit,
+    bool? isRomanizationEnabled,
+    bool? enableUnifiedTranslationCredits,
+    int? translationCreditCost,
     List<AITranslatorProvider> aiTranslatorProviders,
     VersionGate? versionGate,
   });
@@ -151,6 +162,19 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
       this(proHourlyTranslationLimit: proHourlyTranslationLimit);
 
   @override
+  FeatureFlag isRomanizationEnabled(bool? isRomanizationEnabled) =>
+      this(isRomanizationEnabled: isRomanizationEnabled);
+
+  @override
+  FeatureFlag enableUnifiedTranslationCredits(
+    bool? enableUnifiedTranslationCredits,
+  ) => this(enableUnifiedTranslationCredits: enableUnifiedTranslationCredits);
+
+  @override
+  FeatureFlag translationCreditCost(int? translationCreditCost) =>
+      this(translationCreditCost: translationCreditCost);
+
+  @override
   FeatureFlag aiTranslatorProviders(
     List<AITranslatorProvider> aiTranslatorProviders,
   ) => this(aiTranslatorProviders: aiTranslatorProviders);
@@ -184,6 +208,9 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
     Object? karaokeStarterFreeCredits = const $CopyWithPlaceholder(),
     Object? freeDailyTranslationLimit = const $CopyWithPlaceholder(),
     Object? proHourlyTranslationLimit = const $CopyWithPlaceholder(),
+    Object? isRomanizationEnabled = const $CopyWithPlaceholder(),
+    Object? enableUnifiedTranslationCredits = const $CopyWithPlaceholder(),
+    Object? translationCreditCost = const $CopyWithPlaceholder(),
     Object? aiTranslatorProviders = const $CopyWithPlaceholder(),
     Object? versionGate = const $CopyWithPlaceholder(),
   }) {
@@ -271,6 +298,21 @@ class _$FeatureFlagCWProxyImpl implements _$FeatureFlagCWProxy {
           ? _value.proHourlyTranslationLimit
           // ignore: cast_nullable_to_non_nullable
           : proHourlyTranslationLimit as int?,
+      isRomanizationEnabled:
+          isRomanizationEnabled == const $CopyWithPlaceholder()
+          ? _value.isRomanizationEnabled
+          // ignore: cast_nullable_to_non_nullable
+          : isRomanizationEnabled as bool?,
+      enableUnifiedTranslationCredits:
+          enableUnifiedTranslationCredits == const $CopyWithPlaceholder()
+          ? _value.enableUnifiedTranslationCredits
+          // ignore: cast_nullable_to_non_nullable
+          : enableUnifiedTranslationCredits as bool?,
+      translationCreditCost:
+          translationCreditCost == const $CopyWithPlaceholder()
+          ? _value.translationCreditCost
+          // ignore: cast_nullable_to_non_nullable
+          : translationCreditCost as int?,
       aiTranslatorProviders:
           aiTranslatorProviders == const $CopyWithPlaceholder()
           ? _value.aiTranslatorProviders
@@ -370,6 +412,18 @@ FeatureFlag _$FeatureFlagFromJson(
       'proHourlyTranslationLimit',
       (v) => (v as num?)?.toInt(),
     ),
+    isRomanizationEnabled: $checkedConvert(
+      'isRomanizationEnabled',
+      (v) => v as bool? ?? false,
+    ),
+    enableUnifiedTranslationCredits: $checkedConvert(
+      'enableUnifiedTranslationCredits',
+      (v) => v as bool? ?? false,
+    ),
+    translationCreditCost: $checkedConvert(
+      'translationCreditCost',
+      (v) => (v as num?)?.toInt() ?? 1,
+    ),
     aiTranslatorProviders: $checkedConvert(
       'aiTranslatorProviders',
       (v) => (v as List<dynamic>)
@@ -384,27 +438,31 @@ FeatureFlag _$FeatureFlagFromJson(
   return val;
 });
 
-Map<String, dynamic> _$FeatureFlagToJson(FeatureFlag instance) =>
-    <String, dynamic>{
-      'isAiTranslatorEnabled': instance.isAiTranslatorEnabled,
-      'isLyricChoreographyEnabled': ?instance.isLyricChoreographyEnabled,
-      'isVisualScriptEnabled': ?instance.isVisualScriptEnabled,
-      'visualScriptVersionGate': ?instance.visualScriptVersionGate?.toJson(),
-      'allowNewVisualGeneration': ?instance.allowNewVisualGeneration,
-      'freeVisualTrialLimit': ?instance.freeVisualTrialLimit,
-      'proVisualMonthlyLimit': ?instance.proVisualMonthlyLimit,
-      'isKaraokeModeEnabled': ?instance.isKaraokeModeEnabled,
-      'karaokeModeVersionGate': ?instance.karaokeModeVersionGate?.toJson(),
-      'allowNewKaraokeGeneration': ?instance.allowNewKaraokeGeneration,
-      'proKaraokeMonthlyLimit': ?instance.proKaraokeMonthlyLimit,
-      'isKaraokeAudioSyncEnabled': ?instance.isKaraokeAudioSyncEnabled,
-      'proKaraokeAudioMonthlyLimit': ?instance.proKaraokeAudioMonthlyLimit,
-      'karaokeAudioSyncBaseUrl': ?instance.karaokeAudioSyncBaseUrl,
-      'karaokeStarterFreeCredits': ?instance.karaokeStarterFreeCredits,
-      'freeDailyTranslationLimit': ?instance.freeDailyTranslationLimit,
-      'proHourlyTranslationLimit': ?instance.proHourlyTranslationLimit,
-      'aiTranslatorProviders': instance.aiTranslatorProviders
-          .map((e) => e.toJson())
-          .toList(),
-      'versionGate': ?instance.versionGate?.toJson(),
-    };
+Map<String, dynamic> _$FeatureFlagToJson(
+  FeatureFlag instance,
+) => <String, dynamic>{
+  'isAiTranslatorEnabled': instance.isAiTranslatorEnabled,
+  'isLyricChoreographyEnabled': ?instance.isLyricChoreographyEnabled,
+  'isVisualScriptEnabled': ?instance.isVisualScriptEnabled,
+  'visualScriptVersionGate': ?instance.visualScriptVersionGate?.toJson(),
+  'allowNewVisualGeneration': ?instance.allowNewVisualGeneration,
+  'freeVisualTrialLimit': ?instance.freeVisualTrialLimit,
+  'proVisualMonthlyLimit': ?instance.proVisualMonthlyLimit,
+  'isKaraokeModeEnabled': ?instance.isKaraokeModeEnabled,
+  'karaokeModeVersionGate': ?instance.karaokeModeVersionGate?.toJson(),
+  'allowNewKaraokeGeneration': ?instance.allowNewKaraokeGeneration,
+  'proKaraokeMonthlyLimit': ?instance.proKaraokeMonthlyLimit,
+  'isKaraokeAudioSyncEnabled': ?instance.isKaraokeAudioSyncEnabled,
+  'proKaraokeAudioMonthlyLimit': ?instance.proKaraokeAudioMonthlyLimit,
+  'karaokeAudioSyncBaseUrl': ?instance.karaokeAudioSyncBaseUrl,
+  'karaokeStarterFreeCredits': ?instance.karaokeStarterFreeCredits,
+  'freeDailyTranslationLimit': ?instance.freeDailyTranslationLimit,
+  'proHourlyTranslationLimit': ?instance.proHourlyTranslationLimit,
+  'isRomanizationEnabled': ?instance.isRomanizationEnabled,
+  'enableUnifiedTranslationCredits': ?instance.enableUnifiedTranslationCredits,
+  'translationCreditCost': ?instance.translationCreditCost,
+  'aiTranslatorProviders': instance.aiTranslatorProviders
+      .map((e) => e.toJson())
+      .toList(),
+  'versionGate': ?instance.versionGate?.toJson(),
+};

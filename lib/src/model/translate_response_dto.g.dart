@@ -17,6 +17,10 @@ abstract class _$TranslateResponseDTOCWProxy {
 
   TranslateResponseDTO quota(TranslateQuotaDTO? quota);
 
+  TranslateResponseDTO creditConsumed(bool? creditConsumed);
+
+  TranslateResponseDTO creditsRemaining(int? creditsRemaining);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TranslateResponseDTO(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -29,6 +33,8 @@ abstract class _$TranslateResponseDTOCWProxy {
     String? modelUsed,
     TranslateResponseDTOTierEnum? tier,
     TranslateQuotaDTO? quota,
+    bool? creditConsumed,
+    int? creditsRemaining,
   });
 }
 
@@ -57,6 +63,14 @@ class _$TranslateResponseDTOCWProxyImpl
   TranslateResponseDTO quota(TranslateQuotaDTO? quota) => this(quota: quota);
 
   @override
+  TranslateResponseDTO creditConsumed(bool? creditConsumed) =>
+      this(creditConsumed: creditConsumed);
+
+  @override
+  TranslateResponseDTO creditsRemaining(int? creditsRemaining) =>
+      this(creditsRemaining: creditsRemaining);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TranslateResponseDTO(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -69,6 +83,8 @@ class _$TranslateResponseDTOCWProxyImpl
     Object? modelUsed = const $CopyWithPlaceholder(),
     Object? tier = const $CopyWithPlaceholder(),
     Object? quota = const $CopyWithPlaceholder(),
+    Object? creditConsumed = const $CopyWithPlaceholder(),
+    Object? creditsRemaining = const $CopyWithPlaceholder(),
   }) {
     return TranslateResponseDTO(
       content: content == const $CopyWithPlaceholder()
@@ -91,6 +107,14 @@ class _$TranslateResponseDTOCWProxyImpl
           ? _value.quota
           // ignore: cast_nullable_to_non_nullable
           : quota as TranslateQuotaDTO?,
+      creditConsumed: creditConsumed == const $CopyWithPlaceholder()
+          ? _value.creditConsumed
+          // ignore: cast_nullable_to_non_nullable
+          : creditConsumed as bool?,
+      creditsRemaining: creditsRemaining == const $CopyWithPlaceholder()
+          ? _value.creditsRemaining
+          // ignore: cast_nullable_to_non_nullable
+          : creditsRemaining as int?,
     );
   }
 }
@@ -128,6 +152,11 @@ TranslateResponseDTO _$TranslateResponseDTOFromJson(
           ? null
           : TranslateQuotaDTO.fromJson(v as Map<String, dynamic>),
     ),
+    creditConsumed: $checkedConvert('creditConsumed', (v) => v as bool?),
+    creditsRemaining: $checkedConvert(
+      'creditsRemaining',
+      (v) => (v as num?)?.toInt(),
+    ),
   );
   return val;
 });
@@ -140,10 +169,13 @@ Map<String, dynamic> _$TranslateResponseDTOToJson(
   'modelUsed': ?instance.modelUsed,
   'tier': ?_$TranslateResponseDTOTierEnumEnumMap[instance.tier],
   'quota': ?instance.quota?.toJson(),
+  'creditConsumed': ?instance.creditConsumed,
+  'creditsRemaining': ?instance.creditsRemaining,
 };
 
 const _$TranslateResponseDTOTierEnumEnumMap = {
   TranslateResponseDTOTierEnum.free: 'free',
+  TranslateResponseDTOTierEnum.credit: 'credit',
   TranslateResponseDTOTierEnum.pro: 'pro',
   TranslateResponseDTOTierEnum.unknownDefaultOpenApi:
       'unknown_default_open_api',

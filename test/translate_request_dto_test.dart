@@ -42,5 +42,11 @@ void main() {
       // TODO
     });
 
+    // When true and Remote Config `enableUnifiedTranslationCredits` is enabled, authorizes debiting `translationCreditCost` consumable credits from the unified credits wallet (`karaokeCredits/{uid}`) for this translation (e.g., when the free daily quota is exhausted). Defaults to false so credits are never spent without explicit client opt-in.
+    // bool useCredit (default value: false)
+    test('to test the property `useCredit`', () async {
+      // TODO
+    });
+
   });
 }

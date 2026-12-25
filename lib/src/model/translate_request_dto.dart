@@ -33,6 +33,8 @@ class TranslateRequestDTO {
      this.sourceKey,
 
      this.forceRefresh = false,
+
+     this.useCredit = false,
   });
 
       /// LRC lyrics content to translate
@@ -112,6 +114,19 @@ class TranslateRequestDTO {
 
 
 
+      /// When true and Remote Config `enableUnifiedTranslationCredits` is enabled, authorizes debiting `translationCreditCost` consumable credits from the unified credits wallet (`karaokeCredits/{uid}`) for this translation (e.g., when the free daily quota is exhausted). Defaults to false so credits are never spent without explicit client opt-in.
+  @JsonKey(
+    defaultValue: false,
+    name: r'useCredit',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? useCredit;
+
+
+
 
     bool operator ==(Object other) {
       return identical(this, other) ||
@@ -125,6 +140,7 @@ class TranslateRequestDTO {
             cacheable,
             sourceKey,
             forceRefresh,
+            useCredit,
         ],
         [
             other.lrc,
@@ -133,6 +149,7 @@ class TranslateRequestDTO {
             other.cacheable,
             other.sourceKey,
             other.forceRefresh,
+            other.useCredit,
         ]
       );
     }
@@ -146,6 +163,7 @@ class TranslateRequestDTO {
         cacheable,
         sourceKey,
         forceRefresh,
+        useCredit,
     ],);
 
   factory TranslateRequestDTO.fromJson(Map<String, dynamic> json) => _$TranslateRequestDTOFromJson(json);

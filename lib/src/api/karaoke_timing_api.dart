@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:floating_lyric_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:floating_lyric_api/src/api_util.dart';
 import 'package:floating_lyric_api/src/model/generate_karaoke_timings_request_dto.dart';
 import 'package:floating_lyric_api/src/model/generate_karaoke_timings_response_dto.dart';
 import 'package:floating_lyric_api/src/model/karaoke_alignment_job_status_dto.dart';
@@ -253,7 +254,7 @@ _responseData = rawData == null ? null : deserialize<GenerateKaraokeTimingsRespo
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/v1/lyrics/karaoke-alignment/jobs/{jobId}'.replaceAll('{' r'jobId' '}', Uri.encodeComponent(jobId.toString()),);
+    final _path = r'/v1/lyrics/karaoke-alignment/jobs/{jobId}'.replaceAll('{' r'jobId' '}', encodePathParameter(jobId),);
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -313,8 +314,8 @@ _responseData = rawData == null ? null : deserialize<KaraokeAlignmentJobStatusDT
     );
   }
 
-  /// Fetch the caller&#39;s consumable karaoke credit wallet and available packs
-  /// Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning the caller&#39;s server-authoritative pay-per-use consumable karaoke credit wallet snapshot (&#x60;karaokeCredits/{uid}&#x60;) along with server-configured purchase packs.  - Automatically grants complimentary starter free credits once on the first verified,   non-anonymous user call when configured via Remote Config (&#x60;karaokeStarterFreeCredits&#x60;). 
+  /// Fetch the caller&#39;s consumable credit wallet and available packs
+  /// Firebase Auth (email-verified, non-anonymous) and App Check protected endpoint returning the caller&#39;s server-authoritative pay-per-use unified consumable credit wallet snapshot (&#x60;karaokeCredits/{uid}&#x60;) along with server-configured purchase packs. Supports Karaoke Studio audio forced-alignment and, when Remote Config &#x60;enableUnifiedTranslationCredits&#x60; is enabled, credit-backed AI translations.  - Automatically grants complimentary starter free credits once on the first verified,   non-anonymous user call when configured via Remote Config (&#x60;karaokeStarterFreeCredits&#x60;). 
   ///
   /// Parameters:
   /// * [flavor] - Optional app flavor or Android applicationId used to select pack catalog overrides.

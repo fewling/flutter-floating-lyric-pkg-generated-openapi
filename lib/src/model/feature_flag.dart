@@ -57,6 +57,12 @@ class FeatureFlag {
 
      this.proHourlyTranslationLimit,
 
+     this.isRomanizationEnabled = false,
+
+     this.enableUnifiedTranslationCredits = false,
+
+     this.translationCreditCost = 1,
+
     required  this.aiTranslatorProviders,
 
      this.versionGate,
@@ -288,6 +294,46 @@ class FeatureFlag {
 
 
 
+      /// Master kill switch for Sing-Along Romanization (`POST /v1/lyrics/romanize`; server-default false). Optional so older cached Remote Config payloads still parse.
+  @JsonKey(
+    defaultValue: false,
+    name: r'isRomanizationEnabled',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? isRomanizationEnabled;
+
+
+
+      /// Remote Config gate enabling unified consumable credits (`karaokeCredits/{uid}`) for AI translation beyond the free daily tier (server-default false so production behavior is unchanged until explicitly enabled). Optional so older cached Remote Config payloads still parse.
+  @JsonKey(
+    defaultValue: false,
+    name: r'enableUnifiedTranslationCredits',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? enableUnifiedTranslationCredits;
+
+
+
+      /// Number of consumable credits debited from the unified credits wallet (`karaokeCredits/{uid}`) per credit-backed AI translation when `enableUnifiedTranslationCredits` is true (defaults to 1 when absent). Optional so older cached Remote Config payloads still parse.
+          // minimum: 1
+  @JsonKey(
+    defaultValue: 1,
+    name: r'translationCreditCost',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? translationCreditCost;
+
+
+
       /// List of available AI translator providers.
   @JsonKey(
     
@@ -337,6 +383,9 @@ class FeatureFlag {
             karaokeStarterFreeCredits,
             freeDailyTranslationLimit,
             proHourlyTranslationLimit,
+            isRomanizationEnabled,
+            enableUnifiedTranslationCredits,
+            translationCreditCost,
             aiTranslatorProviders,
             versionGate,
         ],
@@ -358,6 +407,9 @@ class FeatureFlag {
             other.karaokeStarterFreeCredits,
             other.freeDailyTranslationLimit,
             other.proHourlyTranslationLimit,
+            other.isRomanizationEnabled,
+            other.enableUnifiedTranslationCredits,
+            other.translationCreditCost,
             other.aiTranslatorProviders,
             other.versionGate,
         ]
@@ -384,6 +436,9 @@ class FeatureFlag {
         karaokeStarterFreeCredits,
         freeDailyTranslationLimit,
         proHourlyTranslationLimit,
+        isRomanizationEnabled,
+        enableUnifiedTranslationCredits,
+        translationCreditCost,
         aiTranslatorProviders,
         versionGate,
     ],);

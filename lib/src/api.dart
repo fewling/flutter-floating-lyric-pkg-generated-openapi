@@ -9,6 +9,7 @@ import 'package:floating_lyric_api/src/auth/bearer_auth.dart';
 import 'package:floating_lyric_api/src/auth/oauth.dart';
 import 'package:floating_lyric_api/src/api/karaoke_timing_api.dart';
 import 'package:floating_lyric_api/src/api/lyric_study_api.dart';
+import 'package:floating_lyric_api/src/api/romanization_api.dart';
 import 'package:floating_lyric_api/src/api/visual_scripts_api.dart';
 
 class FloatingLyricApi {
@@ -112,6 +113,12 @@ class FloatingLyricApi {
   /// by doing that all interceptors will not be executed
   LyricStudyApi getLyricStudyApi() {
     return LyricStudyApi(dio);
+  }
+
+  /// Get RomanizationApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  RomanizationApi getRomanizationApi() {
+    return RomanizationApi(dio);
   }
 
   /// Get VisualScriptsApi instance, base route and serializer can be overridden by a given but be careful,

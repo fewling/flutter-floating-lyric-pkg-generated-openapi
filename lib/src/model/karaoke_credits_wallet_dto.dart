@@ -39,7 +39,7 @@ class KaraokeCreditsWalletDTO {
     required  this.packs,
   });
 
-      /// Current available consumable karaoke credit balance.
+      /// Current available consumable credit balance.
           // minimum: 0
   @JsonKey(
     
@@ -53,7 +53,7 @@ class KaraokeCreditsWalletDTO {
 
 
 
-      /// Whether complimentary starter karaoke credits have already been granted to this account.
+      /// Whether complimentary starter credits have already been granted to this account.
   @JsonKey(
     
     name: r'starterGranted',
@@ -66,7 +66,7 @@ class KaraokeCreditsWalletDTO {
 
 
 
-      /// Total complimentary starter karaoke credits originally granted to this account (0 if none granted).
+      /// Total complimentary starter credits originally granted to this account (0 if none granted).
           // minimum: 0
   @JsonKey(
     
@@ -80,7 +80,7 @@ class KaraokeCreditsWalletDTO {
 
 
 
-      /// Remaining complimentary starter karaoke credits (consumed starter-first on job reservation and restored up to `min(balance, starterCredits)` on refund). Always populated by hardened backends; optional/nullable for backwards compatibility with legacy wallet payloads (clients may derive `min(balance, max(0, starterCredits - lifetimeConsumed))` when absent).
+      /// Remaining complimentary starter credits (consumed starter-first on debit and restored up to `min(balance, starterCredits)` on refund). Always populated by hardened backends; optional/nullable for backwards compatibility with legacy wallet payloads (clients may derive `min(balance, max(0, starterCredits - lifetimeConsumed))` when absent).
           // minimum: 0
   @JsonKey(
     
@@ -94,7 +94,7 @@ class KaraokeCreditsWalletDTO {
 
 
 
-      /// Cumulative gross consumable karaoke credits purchased by this account.
+      /// Cumulative gross consumable credits purchased by this account.
           // minimum: 0
   @JsonKey(
     
@@ -108,7 +108,7 @@ class KaraokeCreditsWalletDTO {
 
 
 
-      /// Cumulative net consumable karaoke credits consumed by completed alignment jobs.
+      /// Cumulative net consumable credits consumed across completed alignment jobs and (when `enableUnifiedTranslationCredits` is enabled) credit-backed AI translations.
           // minimum: 0
   @JsonKey(
     

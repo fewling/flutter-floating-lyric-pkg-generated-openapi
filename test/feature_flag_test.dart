@@ -107,6 +107,24 @@ void main() {
       // TODO
     });
 
+    // Master kill switch for Sing-Along Romanization (`POST /v1/lyrics/romanize`; server-default false). Optional so older cached Remote Config payloads still parse.
+    // bool isRomanizationEnabled (default value: false)
+    test('to test the property `isRomanizationEnabled`', () async {
+      // TODO
+    });
+
+    // Remote Config gate enabling unified consumable credits (`karaokeCredits/{uid}`) for AI translation beyond the free daily tier (server-default false so production behavior is unchanged until explicitly enabled). Optional so older cached Remote Config payloads still parse.
+    // bool enableUnifiedTranslationCredits (default value: false)
+    test('to test the property `enableUnifiedTranslationCredits`', () async {
+      // TODO
+    });
+
+    // Number of consumable credits debited from the unified credits wallet (`karaokeCredits/{uid}`) per credit-backed AI translation when `enableUnifiedTranslationCredits` is true (defaults to 1 when absent). Optional so older cached Remote Config payloads still parse.
+    // int translationCreditCost (default value: 1)
+    test('to test the property `translationCreditCost`', () async {
+      // TODO
+    });
+
     // List of available AI translator providers.
     // List<AITranslatorProvider> aiTranslatorProviders
     test('to test the property `aiTranslatorProviders`', () async {
